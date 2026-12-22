@@ -5,7 +5,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 import build
 
-SRC = os.path.join(BASE, "loc", "Mystria", "Content", "Localization", "Game", "en", "Game.locres")
+SRC = os.path.join(BASE, "Game.locres")
 
 if not os.path.exists(SRC):
     raise FileNotFoundError(f"Оригинальный шаблон не найден рядом со скриптом: {SRC}")
