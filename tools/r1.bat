@@ -196,7 +196,7 @@ if not "%F_MED%"=="" set "FONT_ARGS=%FONT_ARGS% --medium "%F_MED%""
 if not "%F_HEAVY%"=="" set "FONT_ARGS=%FONT_ARGS% --heavy "%F_HEAVY%""
 
 echo.
-python "make_font_mod.py" %FONT_ARGS% --paks "%GAME_DIR%\Mystria\Content\Paks" --out "%~dp0."
+python "font.py" %FONT_ARGS% --paks "%GAME_DIR%\Mystria\Content\Paks" --out "%~dp0."
 
 :end
 echo.
