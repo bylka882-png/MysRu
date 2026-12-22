@@ -24,8 +24,9 @@ body{background:radial-gradient(60% 55% at 78% 18%,rgba(139,92,246,.18),transpar
 
 /* ---------- stage & modes ---------- */
 .stage{position:fixed;inset:0 0 0 var(--sb)}
-.slide{padding:1.4vmin;display:grid;place-items:center}
-.canvas{position:relative;width:100%;max-width:calc(100dvh * 16 / 9 - 4vmin);aspect-ratio:16/9;container-type:size;overflow:hidden;isolation:isolate;
+.slide{position:relative;padding:1.4vmin;display:grid;place-items:center}
+/* fixed 1920x1080 layout scaled as a whole: window size never reflows the slide */
+.canvas{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--sc,1));container-type:size;overflow:hidden;isolation:isolate;
   border-radius:1.1cqw;
   background:radial-gradient(62% 60% at 74% 34%,rgba(139,92,246,.2),transparent 62%),
     radial-gradient(46% 46% at 18% 82%,rgba(251,59,109,.16),transparent 64%),
@@ -36,6 +37,7 @@ body{background:radial-gradient(60% 55% at 78% 18%,rgba(139,92,246,.18),transpar
 .canvas::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(28cqw 28cqw at calc(50% + var(--sx,0px)) calc(46% + var(--sy,0px)),rgba(139,92,246,.17),transparent 70%),
     radial-gradient(115% 95% at 50% 45%,transparent 52%,rgba(3,2,12,.6) 100%)}
+.canvas.calm .bgimg,.canvas.calm .cover-bg,.canvas.calm .cover-art,.canvas.calm .six-art{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 
 body[data-mode="pages"] .stage{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 body[data-mode="pages"] .stage::-webkit-scrollbar{display:none}
@@ -749,6 +751,16 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
   const modesBox = document.getElementById('modes');
   const copyBtn = document.getElementById('copyPak');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // scale the fixed 1920x1080 canvases into each slide's content box
+  function fit() {
+    slides.forEach(sl => {
+      if (!sl.clientWidth || !sl.clientHeight) return;
+      const cs = getComputedStyle(sl);
+      const w = sl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const h = sl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      sl.querySelector('.canvas').style.setProperty('--sc', Math.max(.01, Math.min(w / 1920, h / 1080)).toFixed(4));
+    });
+  }
   const store = {
     get(k, d) { try { return localStorage.getItem(k) || d } catch { return d } },
     set(k, v) { try { localStorage.setItem(k, v) } catch {} }
@@ -948,6 +960,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
         raf = 0;
         const c = ev.target.closest && ev.target.closest('.canvas');
         if (!c) return;
+        c.classList.remove('calm');
         const r = c.getBoundingClientRect(), u = r.width / 100;
         const mx = (ev.clientX - r.left) / r.width * 2 - 1;
         const my = (ev.clientY - r.top) / r.height * 2 - 1;
@@ -965,13 +978,16 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
         }
       });
     }, { passive: true });
+    // keep the last offset when the pointer moves to UI or leaves the slide;
+    // only ease back to center when the pointer leaves the window entirely
     document.addEventListener('pointerout', e => {
+      if (e.relatedTarget) return;
       const c = e.target.closest && e.target.closest('.canvas');
-      if (c && !c.contains(e.relatedTarget)) {
-        c.style.setProperty('--bgx', '0px'); c.style.setProperty('--bgy', '0px');
-        c.style.setProperty('--artx', '0px'); c.style.setProperty('--arty', '0px');
-        c.style.setProperty('--sx', '0px'); c.style.setProperty('--sy', '0px');
-      }
+      if (!c) return;
+      c.classList.add('calm');
+      c.style.setProperty('--bgx', '0px'); c.style.setProperty('--bgy', '0px');
+      c.style.setProperty('--artx', '0px'); c.style.setProperty('--arty', '0px');
+      c.style.setProperty('--sx', '0px'); c.style.setProperty('--sy', '0px');
     });
   }
 
@@ -986,6 +1002,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
     [...modesBox.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
     stage.scrollTo({ left: 0, top: 0 });
     paint();
+    fit();
     if (m === 'pages') stage.scrollLeft = cur * stage.clientWidth;
     if (m === 'scroll') slides[cur].scrollIntoView({ block: 'start' });
   }
@@ -1046,7 +1063,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
   prev.onclick = () => go(cur - 1);
   next.onclick = () => go(cur + 1);
   stage.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
-  window.addEventListener('resize', () => { if (mode === 'pages') stage.scrollLeft = cur * stage.clientWidth; });
+  window.addEventListener('resize', () => { fit(); if (mode === 'pages') stage.scrollLeft = cur * stage.clientWidth; });
 
   window.addEventListener('keydown', e => {
     if (!sheet.hidden) { if (e.key === 'Escape') openSheet(false); return; }
