@@ -56,7 +56,7 @@ timeout /t 2 >nul
 goto menu
 
 :ask_game_dir
-echo Укажите путь до корневой папки игры
+echo Укажите путь до корневой папки игры (нужно для извлечения ресурсов и .sig)
 echo Например: D:\Steam\steamapps\common\MysteriaOccultShadows
 set /p "GAME_DIR=Путь до папки игры: "
 call set "GAME_DIR=%%GAME_DIR:"=%%"
@@ -66,6 +66,7 @@ if not exist "%GAME_DIR%\Mystria\Content\Paks\Mystria-WindowsNoEditor.pak" (
     echo.
     echo [ОШИБКА] Архив игры не найден по пути:
     echo "%GAME_DIR%\Mystria\Content\Paks\Mystria-WindowsNoEditor.pak"
+    set "GAME_DIR="
     exit /b 1
 )
 >"%PATH_CFG%" echo %GAME_DIR%
@@ -111,6 +112,16 @@ goto end
 
 :make_pak
 echo.
+:: Если путь к игре ещё не задан или невалиден — запрашиваем его, чтобы скопировать .sig
+if not defined GAME_DIR (
+    call :ask_game_dir
+    if errorlevel 1 goto end
+)
+if not exist "%GAME_DIR%\Mystria\Content\Paks\Mystria-WindowsNoEditor.sig" (
+    call :ask_game_dir
+    if errorlevel 1 goto end
+)
+
 set "STAGE_DIR=%~dp0Mystria-WindowsNoEditor"
 set "TARGET_DIR=%STAGE_DIR%\Mystria\Content\Localization\Game\ru"
 
@@ -130,12 +141,12 @@ echo.
 echo Упаковка в Mystria-WindowsNoEditor_Ru_P.pak...
 "%REPAK%" pack "%STAGE_DIR%" "%~dp0Mystria-WindowsNoEditor_Ru_P.pak"
 
-:: Если известна папка игры — автоматически копируем туда .sig для локализации
-if defined GAME_DIR (
-    if exist "%GAME_DIR%\Mystria\Content\Paks\Mystria-WindowsNoEditor.sig" (
-        copy /y "%GAME_DIR%\Mystria\Content\Paks\Mystria-WindowsNoEditor.sig" "%~dp0Mystria-WindowsNoEditor_Ru_P.sig" >nul
-        echo Файл подписи Mystria-WindowsNoEditor_Ru_P.sig создан рядом со скриптом.
-    )
+:: Копируем оригинальный .sig рядом с собранным .pak
+copy /y "%GAME_DIR%\Mystria\Content\Paks\Mystria-WindowsNoEditor.sig" "%~dp0Mystria-WindowsNoEditor_Ru_P.sig" >nul
+if exist "%~dp0Mystria-WindowsNoEditor_Ru_P.sig" (
+    echo Файл подписи Mystria-WindowsNoEditor_Ru_P.sig успешно создан рядом со скриптом.
+) else (
+    echo [ВНИМАНИЕ] Не удалось скопировать файл подписи .sig!
 )
 
 echo.
@@ -143,7 +154,7 @@ echo Проверка содержимого архива:
 "%REPAK%" list "%~dp0Mystria-WindowsNoEditor_Ru_P.pak"
 
 echo.
-echo Готово! Архив сохранён рядом со скриптом.
+echo Готово! Архив и .sig сохранены рядом со скриптом.
 goto end
 
 :make_font
