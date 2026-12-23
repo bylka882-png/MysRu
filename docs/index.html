@@ -625,7 +625,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
   .arrow{display:none!important}
   .sprites{grid-template-columns:repeat(4,1fr)}
 }
-.canvas.measuring *{animation:none!important;transition:none!important}
+.canvas.measuring *,.canvas.measuring *::before,.canvas.measuring *::after{animation:none!important;transition:none!important}
 .canvas.measuring .hero{justify-content:flex-start}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -990,23 +990,41 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
       c.style.setProperty('--gear', (52 / sc).toFixed(1) + 'px');
       c.style.setProperty('--side', (60 / sc).toFixed(1) + 'px');
       const flat = ar > 1.5 && h < 560;
-      c.dataset.ar = flat ? 'flat' : ar < .93 ? 'portrait' : ar < 1.45 ? 'mid' : ar > 2.05 ? 'ultra' : 'wide';
-      // portrait type scale: largest that keeps slide 4 (tallest) above the footer
-      if (ar < .93) c.style.setProperty('--pu', Math.min(1.32, .72 / ar).toFixed(4) + '*var(--u)');
-      else c.style.removeProperty('--pu');
-      // flat type scale: keep body text near 11px physical inside short, wide windows,
-      // then shrink until nothing clips (very short heights); animations are frozen while measuring
-      if (flat) {
+      const layout = c.dataset.ar = flat ? 'flat' : ar < .93 ? 'portrait' : ar < 1.45 ? 'mid' : ar > 2.05 ? 'ultra' : 'wide';
+      // type scale per layout: base keeps body text readable, then shrinks until nothing clips
+      // (animations are frozen while measuring so transforms don't fake overflow)
+      if (flat || layout === 'portrait') {
+        const inn = c.querySelector('.in');
         c.classList.add('measuring');
-        const clip = () => [...c.querySelectorAll('.card,.release,.strip,.hero')].some(el =>
-          getComputedStyle(el).display !== 'none' && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1));
-        let f = Math.min(2.1, Math.max(1.35, 11 / (h * 16 / 900)));
-        c.style.setProperty('--f', f.toFixed(3));
-        while (f > .75 && clip()) { f = Math.max(.75, f - .05); c.style.setProperty('--f', f.toFixed(3)); }
+        const clips = () => {
+          if (inn.scrollHeight > inn.clientHeight + 1) return true;
+          const cr = c.getBoundingClientRect();
+          if ([...inn.children].some(el => {
+            if (getComputedStyle(el).display === 'none') return false;
+            const r = el.getBoundingClientRect();
+            return r.bottom > cr.bottom + 1.5 || r.top < cr.top - 1.5;
+          })) return true;
+          return [...c.querySelectorAll('.card,.release,.strip,.hero')].some(el =>
+            getComputedStyle(el).display !== 'none' && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1));
+        };
+        if (flat) {
+          c.style.removeProperty('--pu');
+          let f = Math.min(2.1, Math.max(1.35, 11 / (h * 16 / 900)));
+          c.style.setProperty('--f', f.toFixed(3));
+          while (f > .75 && clips()) { f = Math.max(.75, f - .05); c.style.setProperty('--f', f.toFixed(3)); }
+        } else {
+          c.style.removeProperty('--f');
+          let pu = Math.min(1.32, .72 / ar);
+          c.style.setProperty('--pu', pu.toFixed(4) + '*var(--u)');
+          while (pu > .7 && clips()) { pu = Math.max(.7, pu - .04); c.style.setProperty('--pu', pu.toFixed(4) + '*var(--u)'); }
+        }
         c.classList.remove('measuring');
-      } else c.style.removeProperty('--f');
+      } else {
+        c.style.removeProperty('--pu');
+        c.style.removeProperty('--f');
+      }
       const psvg = c.querySelector('.piecard svg');
-      if (psvg) psvg.setAttribute('viewBox', c.dataset.ar === 'portrait' ? '340 120 320 320' : '0 0 1000 560');
+      if (psvg) psvg.setAttribute('viewBox', layout === 'portrait' ? '340 120 320 320' : '0 0 1000 560');
     });
   }
   const store = {
@@ -1313,6 +1331,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
   next.onclick = () => go(cur + 1);
   stage.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
   window.addEventListener('resize', () => { fit(); if (mode === 'pages') stage.scrollLeft = cur * stage.clientWidth; });
+  if (document.fonts) document.fonts.ready.then(fit);
 
   window.addEventListener('keydown', e => {
     if (!sheet.hidden) { if (e.key === 'Escape') openSheet(false); return; }
