@@ -4,7 +4,7 @@ Copyright (c) 2026 Archangel192028
 
 Scope of License:
 - This license applies to the Russian localization (texts/ru_texts.json) and compiled localization packages (.pak) created from it.
-- Original game texts (texts/zh_texts.json, texts/en_texts.json, texts/ja_texts.json) and game assets belong to the developers of "Mysteria ~Occult Shadows~" (U-Secret Studio) and are included solely for non-commercial reference and translation verification.
+- Original game texts (texts/zh_texts.json, texts/en_texts.json, texts/ja_texts.json) and game assets belong to the developers of "Mysteria \~Occult Shadows\~" (U-Secret Studio) and are included solely for non-commercial reference and translation verification.
 
 You are free to:
 - Share — copy and redistribute the material in any medium or format.
