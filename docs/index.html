@@ -780,6 +780,168 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .canvas[data-ar="flat"].six .six-lead{font-size:calc(1.03*var(--fu));line-height:1.42}
 .canvas[data-ar="flat"].six .btn{margin-top:calc(.85*var(--u));padding:calc(.7*var(--fu)) calc(1.35*var(--fu));font-size:calc(.9*var(--fu))}
 
+/* ---------- extras: NEW in pill, EN warning badge, live data widgets ---------- */
+.pill .new{margin-left:calc(.42*var(--u))}
+.lbadge{flex:none;align-self:flex-start;margin-left:auto;padding:calc(.26*var(--u)) calc(.52*var(--u));border:calc(.08*var(--u)) solid rgba(251,59,109,.55);
+  border-radius:calc(99*var(--u));background:rgba(251,59,109,.16);color:#ff9bb4;font:800 calc(.6*var(--u))/1.15 Manrope,sans-serif;
+  letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.line.en.bad{background:linear-gradient(90deg,rgba(251,59,109,.16),rgba(255,255,255,.04));border-left:calc(.22*var(--u)) solid var(--crimson)}
+.line.en.bad .lb{background:#5a2740;color:#ffd7e1}
+.dcard.s5 .lbadge{font-size:calc(.58*var(--u));padding:calc(.2*var(--u)) calc(.42*var(--u))}
+.release .hint b{color:#fff;font-weight:800}
+.release .ver .new{animation:none}
+.steps code{white-space:normal}
+.diffbox code{display:block;min-width:0}
+.relbody .ctarow{margin-top:0}
+.relbody a.btn{text-decoration:none}
+
+/* ---------- portrait extras: slides 1, 3, 4, 5, 6, 7 ---------- */
+.canvas[data-ar="portrait"] .new{font-size:calc(1.5*var(--pu));padding:calc(.45*var(--pu)) calc(.95*var(--pu));margin-left:calc(1*var(--pu))}
+.canvas[data-ar="portrait"] .pill .new{margin-left:calc(1*var(--pu))}
+.canvas[data-ar="portrait"] .updline{flex-direction:column;align-items:flex-start;gap:calc(.8*var(--pu));margin-top:calc(2*var(--pu));font-size:calc(1.9*var(--pu));line-height:1.4}
+.canvas[data-ar="portrait"] .updline a{margin-left:calc(.5*var(--pu));border-bottom-width:calc(.2*var(--pu))}
+.canvas[data-ar="portrait"] .hero .btn{align-self:flex-start;margin-top:calc(2.2*var(--pu));padding:calc(1.8*var(--pu)) calc(3.2*var(--pu));font-size:calc(2.2*var(--pu));line-height:1.25;border-width:calc(.24*var(--pu))}
+.canvas[data-ar="portrait"] .bullets{margin-top:calc(2.6*var(--pu));padding:calc(2.4*var(--pu)) calc(3*var(--u));border-radius:calc(2.2*var(--pu));gap:calc(1.5*var(--pu))}
+.canvas[data-ar="portrait"] .bullets p{font-size:calc(2.2*var(--pu));line-height:1.42;padding-left:calc(3*var(--pu))}
+.canvas[data-ar="portrait"] .bullets p::before{left:calc(.5*var(--pu));top:calc(1*var(--pu));border-width:calc(.62*var(--pu));border-left-width:calc(1*var(--pu))}
+.canvas[data-ar="portrait"] code{font-size:.92em;border-radius:calc(.8*var(--pu));padding:calc(.12*var(--pu)) calc(.45*var(--pu))}
+
+/* slide 4 portrait: dialogue cards stacked */
+.canvas[data-ar="portrait"] .list3{grid-template-columns:1fr}
+.canvas[data-ar="portrait"] .line .lbadge{font-size:calc(1.55*var(--pu));padding:calc(.6*var(--pu)) calc(1*var(--pu));border-width:calc(.2*var(--pu))}
+.canvas[data-ar="portrait"] .line.en.bad{border-left-width:calc(.5*var(--pu))}
+.canvas[data-ar="portrait"] .line.zh{border-left-width:calc(.5*var(--pu))}
+
+/* slide 5 portrait: item cards, steps, release */
+.canvas[data-ar="portrait"] .s5body{display:flex;flex-direction:column;gap:calc(2.4*var(--pu));margin-top:calc(3.2*var(--pu))}
+.canvas[data-ar="portrait"] .s5body .list2{display:flex;flex-direction:column;gap:calc(2.2*var(--pu));margin-top:0}
+.canvas[data-ar="portrait"] .dcard.s5{padding:calc(2.2*var(--pu)) calc(2.8*var(--u))}
+.canvas[data-ar="portrait"] .dcard.s5 .dhead{gap:calc(1.8*var(--pu));margin-bottom:calc(.8*var(--pu))}
+.canvas[data-ar="portrait"] .dcard.s5 .ava{width:calc(6.4*var(--pu));height:calc(6.4*var(--pu));border-radius:calc(1.6*var(--pu))}
+.canvas[data-ar="portrait"] .dcard.s5 .ava.mono{font-size:calc(3.2*var(--pu))}
+.canvas[data-ar="portrait"] .dcard.s5 .dhead .nm{font-size:calc(3.2*var(--pu))}
+.canvas[data-ar="portrait"] .dcard.s5 .dhead .rl{font-size:calc(2*var(--pu));margin-top:calc(.4*var(--pu))}
+.canvas[data-ar="portrait"] .dcard.s5 .tag{font-size:calc(1.55*var(--pu));padding:calc(.8*var(--pu)) calc(1.4*var(--pu));border-radius:calc(1.1*var(--pu));border-width:calc(.2*var(--pu))}
+.canvas[data-ar="portrait"] .dcard.s5 .line{padding:calc(1.2*var(--pu)) calc(1.8*var(--pu));margin-top:calc(1*var(--pu));gap:calc(1.4*var(--pu));border-radius:calc(1.6*var(--pu))}
+.canvas[data-ar="portrait"] .dcard.s5 .line p{font-size:calc(2.25*var(--pu));line-height:1.42}
+.canvas[data-ar="portrait"] .dcard.s5 .line .lb{width:calc(4*var(--pu));height:calc(2.7*var(--pu));font-size:calc(1.5*var(--pu));border-radius:calc(.7*var(--pu));margin-top:calc(.2*var(--pu))}
+.canvas[data-ar="portrait"] .dcard.s5 .lbadge{font-size:calc(1.5*var(--pu));padding:calc(.5*var(--pu)) calc(.9*var(--pu));border-width:calc(.18*var(--pu))}
+.canvas[data-ar="portrait"] .s5side{gap:calc(2.2*var(--pu))}
+.canvas[data-ar="portrait"] .steps{padding:calc(2.4*var(--pu)) calc(3*var(--u));border-radius:calc(2.4*var(--pu));gap:calc(1.4*var(--pu))}
+.canvas[data-ar="portrait"] .steps h3{font-size:calc(1.9*var(--pu));letter-spacing:.12em}
+.canvas[data-ar="portrait"] .steplist{gap:calc(1.1*var(--pu))}
+.canvas[data-ar="portrait"] .steplist li{grid-template-columns:calc(4.2*var(--pu)) 1fr;gap:calc(1.4*var(--pu));font-size:calc(2.15*var(--pu));line-height:1.42}
+.canvas[data-ar="portrait"] .stepn{width:calc(4.2*var(--pu));height:calc(4.2*var(--pu));font-size:calc(1.9*var(--pu))}
+.canvas[data-ar="portrait"] .sfoot{gap:calc(1.2*var(--pu)) calc(1.6*var(--pu));margin-top:calc(.6*var(--pu))}
+.canvas[data-ar="portrait"] .opt{font-size:calc(1.95*var(--pu));line-height:1.4}
+.canvas[data-ar="portrait"] .mini{font-size:calc(1.9*var(--pu));padding:calc(1*var(--pu)) calc(1.8*var(--pu));border-width:calc(.2*var(--pu));border-radius:calc(99*var(--pu))}
+.canvas[data-ar="portrait"] .s5side .release{margin-top:0;padding:calc(2.2*var(--pu)) calc(3*var(--u));gap:calc(1.4*var(--pu)) calc(1.6*var(--pu))}
+.canvas[data-ar="portrait"] .s5side .release .brand small{font-size:calc(1.7*var(--pu))}
+.canvas[data-ar="portrait"] .s5side .release .rt{gap:calc(.8*var(--pu))}
+.canvas[data-ar="portrait"] .s5side .release .ver{font-size:calc(2.05*var(--pu));padding:calc(1*var(--pu)) calc(1.8*var(--pu))}
+.canvas[data-ar="portrait"] .s5side .release .relacts{gap:calc(1.2*var(--pu));margin-top:calc(1*var(--pu))}
+.canvas[data-ar="portrait"] .relacts .btn{margin-top:0;padding:calc(1.1*var(--pu)) calc(2.1*var(--pu));font-size:calc(1.9*var(--pu));border-width:calc(.2*var(--pu))}
+.canvas[data-ar="portrait"] .release .mini{font-size:calc(1.75*var(--pu));padding:calc(.9*var(--pu)) calc(1.6*var(--pu))}
+
+/* slide 6 portrait: text history */
+.canvas[data-ar="portrait"] .histbody{margin-top:calc(2.6*var(--pu))}
+.canvas[data-ar="portrait"] .lasttext{font-size:calc(1.95*var(--pu));line-height:1.45;gap:calc(.3*var(--pu)) calc(.8*var(--pu));margin-bottom:calc(1.2*var(--pu))}
+.canvas[data-ar="portrait"] .commitlist{gap:calc(1.6*var(--pu));padding-right:calc(1*var(--u))}
+.canvas[data-ar="portrait"] .ccard{border-width:calc(.22*var(--pu));border-radius:calc(2.2*var(--pu));padding:calc(1.8*var(--pu)) calc(2.4*var(--u)) calc(2*var(--pu)) calc(3*var(--u))}
+.canvas[data-ar="portrait"] .ccard::before{width:calc(.6*var(--pu))}
+.canvas[data-ar="portrait"] .chead{gap:calc(1*var(--pu)) calc(1.4*var(--pu))}
+.canvas[data-ar="portrait"] .chead time{font-size:calc(1.9*var(--pu))}
+.canvas[data-ar="portrait"] .csha{font-size:calc(1.9*var(--pu));border-width:calc(.18*var(--pu));border-radius:calc(.9*var(--pu));padding:calc(.6*var(--pu)) calc(1.1*var(--pu))}
+.canvas[data-ar="portrait"] .cdiff{font-size:calc(1.8*var(--pu));padding:calc(.9*var(--pu)) calc(1.7*var(--pu));border-width:calc(.2*var(--pu))}
+.canvas[data-ar="portrait"] .ctitle{margin-top:calc(1*var(--pu));font-size:calc(2.7*var(--pu));line-height:1.3}
+.canvas[data-ar="portrait"] .cdesc{margin-top:calc(.6*var(--pu));font-size:calc(2.1*var(--pu));line-height:1.45}
+.canvas[data-ar="portrait"] .diffbox{margin-top:calc(1.4*var(--pu));max-height:calc(30*var(--u));border-width:calc(.18*var(--pu));border-radius:calc(1.6*var(--pu))}
+.canvas[data-ar="portrait"] .dhead2{padding:calc(1*var(--pu)) calc(1.6*var(--pu));font-size:calc(1.75*var(--pu));gap:calc(1.6*var(--pu));border-bottom-width:calc(.18*var(--pu))}
+.canvas[data-ar="portrait"] .dline{grid-template-columns:calc(2.6*var(--pu)) calc(8*var(--pu)) minmax(0,1fr);gap:calc(1*var(--pu));padding:calc(.6*var(--pu)) calc(1.4*var(--pu))}
+.canvas[data-ar="portrait"] .dline code{font-size:calc(1.65*var(--pu));line-height:1.45}
+.canvas[data-ar="portrait"] .dline .dmark{font-size:calc(1.8*var(--pu))}
+.canvas[data-ar="portrait"] .dline .dkey{font-size:calc(1.55*var(--pu))}
+.canvas[data-ar="portrait"] .dline.hunk,.canvas[data-ar="portrait"] .dline.meta{padding:calc(.8*var(--pu)) calc(1.4*var(--pu));font-size:calc(1.6*var(--pu))}
+.canvas[data-ar="portrait"] .dmsg{padding:calc(1.4*var(--pu)) calc(1.6*var(--pu));font-size:calc(1.9*var(--pu));line-height:1.45}
+
+/* slide 7 portrait: CTA */
+.canvas[data-ar="portrait"] .ctarow{gap:calc(1.4*var(--pu));margin-top:calc(2.2*var(--pu))}
+.canvas[data-ar="portrait"] .ctarow .btn{margin-top:0;padding:calc(1.8*var(--pu)) calc(3*var(--pu));font-size:calc(2.2*var(--pu));line-height:1.25;border-width:calc(.24*var(--pu))}
+.canvas[data-ar="portrait"] .ctalinks{gap:calc(1*var(--pu)) calc(2*var(--pu));margin-top:calc(1.8*var(--pu));font-size:calc(2*var(--pu));line-height:1.4}
+.canvas[data-ar="portrait"] .ctalinks a{border-bottom-width:calc(.18*var(--pu))}
+
+/* ---------- flat extras: buttons, badges, slides 5-7 ---------- */
+.canvas[data-ar="flat"] .btn{font-size:calc(1*var(--fu));margin-top:calc(.7*var(--u));padding:calc(.62*var(--fu)) calc(1.3*var(--fu));border-width:calc(.09*var(--u))}
+.canvas[data-ar="flat"] .btn.sm{font-size:calc(.78*var(--fu));margin-top:0;padding:calc(.42*var(--fu)) calc(.85*var(--fu))}
+.canvas[data-ar="flat"] .mini{font-size:calc(.7*var(--fu));padding:calc(.42*var(--fu)) calc(.78*var(--fu));border-width:calc(.09*var(--u))}
+.canvas[data-ar="flat"] .new{font-size:calc(.64*var(--fu));padding:calc(.26*var(--fu)) calc(.52*var(--fu))}
+.canvas[data-ar="flat"] .cover .updline{font-size:calc(.82*var(--fu));margin-top:calc(.5*var(--u));border:0}
+.canvas[data-ar="flat"] .cover .hero .btn{margin-top:calc(.7*var(--u))}
+.canvas[data-ar="flat"] .lbadge{font-size:calc(.6*var(--fu));padding:calc(.24*var(--fu)) calc(.5*var(--fu));border-width:calc(.08*var(--u))}
+.canvas[data-ar="flat"] .line.en.bad{border-left-width:calc(.18*var(--u))}
+.canvas[data-ar="flat"] .line .lb{font-size:calc(.66*var(--fu))}
+.canvas[data-ar="flat"] .tag{font-size:calc(.78*var(--fu))}
+.canvas[data-ar="flat"] code{font-size:.94em}
+
+/* slide 5 flat */
+.canvas[data-ar="flat"] .s5body{gap:calc(1.4*var(--u));margin-top:calc(.8*var(--u))}
+.canvas[data-ar="flat"] .s5body .list2{gap:calc(.7*var(--u))}
+.canvas[data-ar="flat"] .dcard.s5{padding:calc(.55*var(--u)) calc(.9*var(--u)) calc(.6*var(--u));border-width:calc(.09*var(--u))}
+.canvas[data-ar="flat"] .dcard.s5 .dhead{gap:calc(.7*var(--u));margin-bottom:calc(.25*var(--u))}
+.canvas[data-ar="flat"] .dcard.s5 .ava{width:calc(2.5*var(--u));height:calc(2.5*var(--u));border-radius:calc(.5*var(--u));border-width:calc(.09*var(--u))}
+.canvas[data-ar="flat"] .dcard.s5 .ava.mono{font-size:calc(1.15*var(--fu))}
+.canvas[data-ar="flat"] .dcard.s5 .dhead .nm{font-size:calc(1.35*var(--fu))}
+.canvas[data-ar="flat"] .dcard.s5 .dhead .rl{font-size:calc(.74*var(--fu));margin-top:calc(.1*var(--u))}
+.canvas[data-ar="flat"] .dcard.s5 .tag{font-size:calc(.66*var(--fu));padding:calc(.32*var(--fu)) calc(.6*var(--fu));border-width:calc(.07*var(--u))}
+.canvas[data-ar="flat"] .dcard.s5 .line{padding:calc(.34*var(--u)) calc(.65*var(--u));margin-top:calc(.28*var(--u));gap:calc(.55*var(--u));border-radius:calc(.55*var(--u))}
+.canvas[data-ar="flat"] .dcard.s5 .line p{font-size:calc(.9*var(--fu));line-height:1.3}
+.canvas[data-ar="flat"] .dcard.s5 .line .lb{width:calc(1.85*var(--u));height:calc(1.3*var(--u));font-size:calc(.55*var(--fu));border-radius:calc(.35*var(--u))}
+.canvas[data-ar="flat"] .dcard.s5 .lbadge{font-size:calc(.58*var(--fu));padding:calc(.22*var(--u)) calc(.45*var(--u))}
+.canvas[data-ar="flat"] .s5side{gap:calc(.7*var(--u))}
+.canvas[data-ar="flat"] .s5side .steps{padding:calc(.65*var(--u)) calc(.9*var(--u)) calc(.7*var(--u))}
+.canvas[data-ar="flat"] .s5side .steps h3{font-size:calc(.74*var(--fu))}
+.canvas[data-ar="flat"] .s5side .steplist{gap:calc(.32*var(--u))}
+.canvas[data-ar="flat"] .s5side .steplist li{font-size:calc(.86*var(--fu));line-height:1.32;grid-template-columns:calc(1.8*var(--u)) 1fr;gap:calc(.5*var(--u))}
+.canvas[data-ar="flat"] .s5side .stepn{width:calc(1.8*var(--u));height:calc(1.8*var(--u));font-size:calc(.74*var(--fu))}
+.canvas[data-ar="flat"] .s5side .sfoot{gap:calc(.4*var(--u));margin-top:calc(.15*var(--u))}
+.canvas[data-ar="flat"] .s5side .opt{font-size:calc(.72*var(--fu));line-height:1.32}
+.canvas[data-ar="flat"] .s5side .release{padding:calc(.6*var(--u)) calc(.9*var(--u)) calc(.65*var(--u));gap:calc(.3*var(--u)) calc(.7*var(--u));border-radius:calc(.8*var(--u))}
+.canvas[data-ar="flat"] .s5side .release .k{font-size:calc(.62*var(--fu))}
+.canvas[data-ar="flat"] .s5side .release .brand{font-size:calc(2.1*var(--fu));margin-top:calc(.15*var(--u))}
+.canvas[data-ar="flat"] .s5side .release .brand small{font-size:calc(.7*var(--fu));margin-left:calc(.5*var(--u))}
+.canvas[data-ar="flat"] .s5side .release .hint{font-size:calc(.74*var(--fu));margin-top:calc(.2*var(--u));line-height:1.3}
+.canvas[data-ar="flat"] .s5side .release .rt{gap:calc(.25*var(--u))}
+.canvas[data-ar="flat"] .s5side .release .ver{font-size:calc(.8*var(--fu));padding:calc(.32*var(--fu)) calc(.7*var(--fu))}
+.canvas[data-ar="flat"] .s5side .release .rt .d,.canvas[data-ar="flat"] .s5side .release .rt .dl{font-size:calc(.7*var(--fu))}
+.canvas[data-ar="flat"] .s5side .release .relacts{gap:calc(.4*var(--u));margin-top:calc(.1*var(--u))}
+
+/* slide 6 flat */
+.canvas[data-ar="flat"] .histbody{margin-top:calc(.8*var(--u))}
+.canvas[data-ar="flat"] .lasttext{font-size:calc(.82*var(--fu));margin-bottom:calc(.5*var(--u))}
+.canvas[data-ar="flat"] .commitlist{gap:calc(.8*var(--u))}
+.canvas[data-ar="flat"] .ccard{padding:calc(.7*var(--u)) calc(1*var(--u)) calc(.75*var(--u)) calc(1.15*var(--u));border-radius:calc(.9*var(--u))}
+.canvas[data-ar="flat"] .chead{gap:calc(.5*var(--u)) calc(.7*var(--u))}
+.canvas[data-ar="flat"] .chead time{font-size:calc(.82*var(--fu))}
+.canvas[data-ar="flat"] .csha{font-size:calc(.82*var(--fu));padding:calc(.24*var(--u)) calc(.5*var(--u))}
+.canvas[data-ar="flat"] .cdiff{font-size:calc(.72*var(--fu));padding:calc(.42*var(--fu)) calc(.8*var(--fu))}
+.canvas[data-ar="flat"] .ctitle{margin-top:calc(.3*var(--u));font-size:calc(1.1*var(--fu))}
+.canvas[data-ar="flat"] .cdesc{margin-top:calc(.25*var(--u));font-size:calc(.9*var(--fu))}
+.canvas[data-ar="flat"] .diffbox{margin-top:calc(.5*var(--u));max-height:calc(24*var(--u));border-radius:calc(.6*var(--u))}
+.canvas[data-ar="flat"] .dhead2{font-size:calc(.72*var(--fu));padding:calc(.4*var(--u)) calc(.6*var(--u))}
+.canvas[data-ar="flat"] .dline{grid-template-columns:calc(1.2*var(--u)) calc(5.4*var(--u)) minmax(0,1fr);gap:calc(.5*var(--u));padding:calc(.2*var(--u)) calc(.6*var(--u))}
+.canvas[data-ar="flat"] .dline code{font-size:calc(.7*var(--fu))}
+.canvas[data-ar="flat"] .dline .dmark{font-size:calc(.8*var(--fu))}
+.canvas[data-ar="flat"] .dline .dkey{font-size:calc(.68*var(--fu))}
+.canvas[data-ar="flat"] .dline.hunk{padding:calc(.3*var(--u)) calc(.6*var(--u));font-size:calc(.7*var(--fu))}
+.canvas[data-ar="flat"] .dline.meta{padding:calc(.25*var(--u)) calc(.6*var(--u));font-size:calc(.7*var(--fu))}
+.canvas[data-ar="flat"] .dmsg{padding:calc(.55*var(--u)) calc(.7*var(--u));font-size:calc(.82*var(--fu))}
+
+/* slide 7 flat */
+.canvas[data-ar="flat"] .ctarow{gap:calc(.7*var(--u));margin-top:calc(.8*var(--u))}
+.canvas[data-ar="flat"] .ctarow .btn{margin-top:0}
+.canvas[data-ar="flat"] .ctalinks{gap:calc(.4*var(--u)) calc(.9*var(--u));margin-top:calc(.6*var(--u));font-size:calc(.84*var(--fu));line-height:1.35}
+.canvas[data-ar="flat"] .six .ctarow .btn{margin-top:0}
+
 @media (max-height:520px) and (min-width:721px){
   body[data-mode="tabs"] .sidebar{padding:12px}
   body[data-mode="tabs"] .sb-sub,body[data-mode="tabs"] .sb-foot{display:none}
@@ -805,66 +967,72 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
-<script type="application/json" id="fallbackData"></script>
+<script type="application/json" id="fallbackData">{"release":{"tag":"1.0.1","name":"v1.0.1","published_at":"2026-12-22T23:16:30Z","html_url":"https://github.com/bylka882-png/MysRu/releases/tag/1.0.1","body":"# Mysteria \\~Occult Shadows\\~ — Русификатор v1.0.1\r\n\r\nНебольшой патч с полировкой стилистики, единообразием названий и уточнением подсказок управления.\r\n\r\n### Что изменилось\r\n\r\n* **Кавычки и названия обликов:** Добавлены кавычки-ёлочки и приведено к единому виду оформление наград за сбор фрагментов (*«Звёздный Меч»*, *«Мерцающий Меч»*, *«Меч Кровавой Ночи»*, *«Меч Реликвии»*).\r\n* **Единообразие топонимов:** Написание локации *Лес Рури* приведено к единому регистру во всех описаниях предметов и квестов.\r\n* **Обращения и согласование:** Исправлено обращение на «вы» на «ты» в репликах персонажей, согласованы падежные окончания, а *«кошки-девушки»* заменены на *«девушки-кошки»*.\r\n* **Уточнение текста:** Скорректировано примечание о подписи в обрывках письма (*«каракуля-восьмёрка»*) и убраны лишние слова в диалоге о духовных зверях.\r\n* **Подсказки управления:** Упрощены обозначения кнопок в подсказках обучения (`[Start / Esc]` → `[Start]`, `[Вправо / 4]` → `[Вправо]`).\r\n","prerelease":false,"draft":false,"assets":[{"name":"Mystria-WindowsNoEditor_Ru_P.pak","size":435090,"download_count":1,"url":"https://github.com/bylka882-png/MysRu/releases/download/1.0.1/Mystria-WindowsNoEditor_Ru_P.pak"}]},"releases":[{"tag":"1.0.1","name":"v1.0.1","published_at":"2026-12-22T23:16:30Z","html_url":"https://github.com/bylka882-png/MysRu/releases/tag/1.0.1","body":"# Mysteria \\~Occult Shadows\\~ — Русификатор v1.0.1\r\n\r\nНебольшой патч с полировкой стилистики, единообразием названий и уточнением подсказок управления.\r\n\r\n### Что изменилось\r\n\r\n* **Кавычки и названия обликов:** Добавлены кавычки-ёлочки и приведено к единому виду оформление наград за сбор фрагментов (*«Звёздный Меч»*, *«Мерцающий Меч»*, *«Меч Кровавой Ночи»*, *«Меч Реликвии»*).\r\n* **Единообразие топонимов:** Написание локации *Лес Рури* приведено к единому регистру во всех описаниях предметов и квестов.\r\n* **Обращения и согласование:** Исправлено обращение на «вы» на «ты» в репликах персонажей, согласованы падежные окончания, а *«кошки-девушки»* заменены на *«девушки-кошки»*.\r\n* **Уточнение текста:** Скорректировано примечание о подписи в обрывках письма (*«каракуля-восьмёрка»*) и убраны лишние слова в диалоге о духовных зверях.\r\n* **Подсказки управления:** Упрощены обозначения кнопок в подсказках обучения (`[Start / Esc]` → `[Start]`, `[Вправо / 4]` → `[Вправо]`).\r\n","prerelease":false,"draft":false,"assets":[{"name":"Mystria-WindowsNoEditor_Ru_P.pak","size":435090,"download_count":1,"url":"https://github.com/bylka882-png/MysRu/releases/download/1.0.1/Mystria-WindowsNoEditor_Ru_P.pak"}]},{"tag":"1.0.0","name":"v1.0.0","published_at":"2026-12-22T23:14:25Z","html_url":"https://github.com/bylka882-png/MysRu/releases/tag/1.0.0","body":"# Mysteria \\~Occult Shadows\\~ — Русификатор v1.0.0\r\n\r\nПервый релиз полного фанатского перевода игры **Mysteria \\~Occult Shadows\\~** на русский язык. Переведены все **2 231 строка** текста: основной сюжет, диалоги, интерфейс, обучение, бестиарий, энциклопедия мира и описания предметов.\r\n\r\n### Основные изменения и особенности\r\n\r\n* **Сверка с оригиналом:** Весь текст вычитан по китайскому и японскому оригиналам с устранением смысловых искажений, пропусков и ошибок машинного перевода.\r\n* **Единый глоссарий и имена:** Приведены к единому стандарту имена и титулы персонажей (*Ая Эйлиан*, *Элла*, *Крис*, *Азур*, *Шейна Линн*, *Лиза Эдда*, *Мишель Барбара*, *Ланни*, *Херси Люсия*, *Эхо* и *Прентон Варрем*), названия фракций (*Лига Стражей*, *Зловещая армия*), локаций (*Столия*, *Вавилон*, *Замок Эллия*, *Флуоресцентный лес*, *Лес Рури*, *Туманный каньон*, *Озеро Полутени*) и игровых сущностей (*метадуши*, *метаядро*, *Божественные* и *Высшие духовные звери*, *звери-души*).\r\n* **Согласование рода и стиля:** Исправлено обращение к персонажам женского пола, устранены канцеляризмы и несогласованные реплики в диалогах и записках.\r\n* **Интерфейс и обучение:** Отредактированы подсказки управления для геймпада и клавиатуры, описания боевых приёмов, навыков оружия (*Коса*, *Меч*, *Цепные клинки*) и системные уведомления.\r\n* **Типографика и разметка:** Проведена чистка пробелов, кавычек-ёлочек, буквы «ё» и технических тегов игры (`{Item}`, `{Count}`, теги кнопок и иконок).\r\n","prerelease":false,"draft":false,"assets":[{"name":"Mystria-WindowsNoEditor_Ru_P.pak","size":435132,"download_count":1,"url":"https://github.com/bylka882-png/MysRu/releases/download/1.0.0/Mystria-WindowsNoEditor_Ru_P.pak"}]}],"total_downloads":2,"repo_commit":{"sha":"7d9a5ff060d00a027e392ad80b2316cf95ba58b2","short":"7d9a5ff","date":"2026-12-23T02:49:36Z","message":"Update index.html","url":"https://github.com/bylka882-png/MysRu/commit/7d9a5ff060d00a027e392ad80b2316cf95ba58b2"},"text_commits":[{"sha":"d58d5b6386823b673bfec69feb90d857d9864f18","short":"d58d5b6","date":"2026-12-22T22:43:01Z","title":"1.0.1 правки стилистики, кавычек и единообразия названий","desc":"","url":"https://github.com/bylka882-png/MysRu/commit/d58d5b6386823b673bfec69feb90d857d9864f18"},{"sha":"bc9fb1381708a5ee7f224ca66de1d293f580e0e1","short":"bc9fb13","date":"2026-12-21T13:20:17Z","title":"update","desc":"","url":"https://github.com/bylka882-png/MysRu/commit/bc9fb1381708a5ee7f224ca66de1d293f580e0e1"}],"patches":{"d58d5b6386823b673bfec69feb90d857d9864f18":{"sha":"d58d5b6386823b673bfec69feb90d857d9864f18","status":"modified","additions":17,"deletions":17,"patch":"@@ -107,11 +107,11 @@\n   \"105\": \"Соберите все пять фрагментов, чтобы получить облик «Зловещий школьный костюм (JK)».\",\n   \"106\": \"Соберите все пять фрагментов, чтобы получить «Чистый школьный костюм (JK)».\",\n   \"107\": \"Соберите все пять фрагментов, чтобы получить «Мирный наряд».\",\n-  \"108\": \"Соберите все 3 и получите облик Звёздного Меча.\",\n-  \"109\": \"Соберите все 3 и получите облик Мерцающего Меча.\",\n+  \"108\": \"Соберите все 3 и получите облик «Звёздный Меч».\",\n+  \"109\": \"Соберите все 3 и получите облик «Мерцающий Меч».\",\n   \"110\": \"Соберите все 3 фрагмента, чтобы получить облик «Стеклянный цепной клинок».\",\n-  \"111\": \"Соберите все 3, чтобы получить облик Меча Кровавой Ночи.\",\n-  \"112\": \"Соберите все 3 и получите облик Меча Реликвии.\",\n+  \"111\": \"Соберите все 3, чтобы получить облик «Меч Кровавой Ночи».\",\n+  \"112\": \"Соберите все 3 и получите облик «Меч Реликвии».\",\n   \"113\": \"Дорога изгнания (A)\",\n   \"114\": \"Дорога изгнания (C)\",\n   \"115\": \"Дорога изгнания (B)\",\n@@ -500,7 +500,7 @@\n   \"498\": \"Механический шторм\",\n   \"499\": \"Осколок оружия «Механический шторм»\",\n   \"500\": \"Таинственные цветы из Царства Смерти. Используйте их, чтобы превратить кровь врага в лепестки цветущей сакуры.\",\n-  \"501\": \"Говорят, что таинственный кристалл из леса Рури обладает энергией, позволяющей контролировать пространственные изменения.\",\n+  \"501\": \"Говорят, что таинственный кристалл из Леса Рури обладает энергией, позволяющей контролировать пространственные изменения.\",\n   \"502\": \"Груша\",\n   \"503\": \"Кокос\",\n   \"504\": \"Апельсин\",\n@@ -516,7 +516,7 @@\n   \"514\": \"Духовное Копьё Земли\",\n   \"515\": \"Стандартный облик цепных клинков\",\n   \"516\": \"Основной источник энергии безумного огненного когтя; экипировав его, можно вести огонь.\",\n-  \"517\": \"Изысканный мясной пирог, который обожают кошки-девушки; восстанавливает небольшое количество тёмной энергии.\",\n+  \"517\": \"Изысканный мясной пирог, который обожают девушки-кошки; восстанавливает небольшое количество тёмной энергии.\",\n   \"518\": \"Кошачья мята\",\n   \"519\": \"Выглядит священным.\",\n   \"520\": \"Тёмная фантазия\",\n@@ -575,7 +575,7 @@\n   \"573\": \"Оружие\",\n   \"574\": \"Восстановить\",\n   \"575\": \"Экипировано\",\n-  \"576\": \"С тех пор как я встретила тебя, я перестала сомневаться и колебаться; на душе стало спокойно. Всё благодаря тебе. Но ты исчезла бесследно. Я пыталась тебя отыскать, но как найти ту, что сама желает скрыться?\\nПока тебя нет рядом, я изо всех сил стараюсь вести себя как ни в чём не бывало, но окружающие всё равно замечают во мне перемену. Я не хочу, чтобы они знали причину. Хоть теперь я и лажу с ними, мне ни к чему их насмешки — мне не нужна их жалость, и тем более я не стану для них посмешищем, ведь я твёрдо решила: пока ты рядом, я всесильна, даже если сейчас мы врозь. Таково моё обещание тебе.\\nТеперь ты ушла, и моя решимость пошатнулась, но будь уверена — рядом с тобой я стала сильнее. Я обрела новую цель и буду ждать твоего возвращения. Верю, что ты не оставишь меня.\\n— Танец\\nСложенные из обрывков письма слова напоминают любовное послание, но подпись «Танец» (в оригинале созвучная «Восьмёрочке») как-то совсем не похожа на имя. А на обороте листа нарисован узор из листьев гинкго — что бы он мог означать?\",\n+  \"576\": \"С тех пор как я встретила тебя, я перестала сомневаться и колебаться; на душе стало спокойно. Всё благодаря тебе. Но ты исчезла бесследно. Я пыталась тебя отыскать, но как найти ту, что сама желает скрыться?\\nПока тебя нет рядом, я изо всех сил стараюсь вести себя как ни в чём не бывало, но окружающие всё равно замечают во мне перемену. Я не хочу, чтобы они знали причину. Хоть теперь я и лажу с ними, мне ни к чему их насмешки — мне не нужна их жалость, и тем более я не стану для них посмешищем, ведь я твёрдо решила: пока ты рядом, я всесильна, даже если сейчас мы врозь. Таково моё обещание тебе.\\nТеперь ты ушла, и моя решимость пошатнулась, но будь уверена — рядом с тобой я стала сильнее. Я обрела новую цель и буду ждать твоего возвращения. Верю, что ты не оставишь меня.\\n— Танец\\nСложенные из обрывков письма слова напоминают любовное послание, но подпись «Танец» (больше похожая на каракулю-восьмёрку) как-то совсем не похожа на имя. А на обороте листа нарисован узор из листьев гинкго — что бы он мог означать?\",\n   \"577\": \"Легендарный двухцепной клинок неизвестного происхождения, появившийся в мире задолго до рождения духовных зверей. Это единственное разумное оружие на континенте, способное атаковать врагов по собственной воле, поэтому его по праву можно считать небиологической духовной сущностью. Скорость и мощь Клинка превосходят предел возможностей обычных зверей — если жертва не Божественный зверь, перед смертью она даже не успеет разглядеть очертания клинков. Однако управлять им крайне опасно из-за его своенравного нрава: он сам решает, кому подчиняться. Почему Клинок порой выбирает, казалось бы, ничем не примечательных духовных зверей, до сих пор остаётся загадкой.\",\n   \"578\": \"«Высший духовный зверь — это духовный зверь с метаядром, который черпает силу из стихийной энергии континента. В отличие от энергии метадуш, стихийную энергию можно освоить, и после упорных тренировок любой духовный зверь способен сформировать метаядро и управлять стихиями.\\nС помощью метаядра можно творить самые разные вещи: от сотворения мощных огненных шаров в бою до охлаждения напитков на банкете. Обучение обычных зверей магии стихий стало популярным ремеслом в Столии, и многие родители стремятся отдать своих детей в школы магии. Однако мощная стихийная магия требует крепкого тела, поэтому не у каждого хватает упорства постичь её высшие ступени. Так что теоретически высшим духовным зверем может стать каждый, но на деле лишь немногие сдают экзамен и получают в Столии сертификат Высшего духовного зверя».\",\n   \"579\": \"«Метаядро — это ядро стихийной энергии в теле Высшего духовного зверя. Оно позволяет свободно управлять стихиями, за что таких существ и называют Высшими духовными зверями.\\nВ отличие от силы метадуш, стихийную энергию можно развить тренировками. При должном усердии любой духовный зверь способен обрести ядро и стать Высшим духовным зверем. Однако эта способность не передаётся по наследству и исчезает после смерти носителя.\\nПредел возможностей стихий немного уступает силе метадуш, но всё равно впечатляет. Лига Стражей, состоящая из Высших духовных зверей, стала сильнейшей армией на континенте и способна тягаться даже с некоторыми Божественными зверями».\",\n@@ -1097,7 +1097,7 @@\n   \"1095\": \"Если бы Шейна хотела причинить тебе вред, ты была бы мертва.\",\n   \"1096\": \"Если эта новая злая энергия продолжит распространяться, все существа на этом материке будут обречены.\",\n   \"1097\": \"Если поблизости есть огромный всплеск энергии, подобный Аномалии,\",\n-  \"1098\": \"Сестра кое-что от всех скрывает, но недавно приведённые новые духовные звери очень сильно пострадали от тёмной энергии.\",\n+  \"1098\": \"Сестра кое-что от всех скрывает, но недавно приведённые духовные звери очень сильно пострадали от тёмной энергии.\",\n   \"1099\": \"Ему предстоит пережить смерть, предательство и ненависть соратников.\",\n   \"1100\": \"Некоторые из них привыкли к здешней жизни и считают это место своим новым домом.\",\n   \"1101\": \"Этот храм построен из металлов с удивительными свойствами — под действием ветра и дождя снаружи он покрылся налётом и стал похож на камень.\",\n@@ -1356,7 +1356,7 @@\n   \"1354\": \"Отправляйтесь в Вавилон и победите Мишель.\",\n   \"1355\": \"Отправляйтесь во Флуоресцентный лес\",\n   \"1356\": \"Иди глубже\",\n-  \"1357\": \"Идите вглубь леса Рури\",\n+  \"1357\": \"Идите вглубь Леса Рури\",\n   \"1358\": \"Откройте тайный проход в Тайном саду\",\n   \"1359\": \"Отправляйтесь в Туманный каньон\",\n   \"1360\": \"Центр замка\",\n@@ -1413,7 +1413,7 @@\n   \"1411\": \"Конец\",\n   \"1412\": \"Вырвитесь из расщелины призраков\",\n   \"1413\": \"Свободное исследование Замка Эллия\",\n-  \"1414\": \"Свободно исследуйте лес Рури и, наконец, доберитесь до обсерватории Азур.\",\n+  \"1414\": \"Свободно исследуйте Лес Рури и, наконец, доберитесь до обсерватории Азур.\",\n   \"1415\": \"Элла стала настоящим Божественным зверем, принятым всеми и идущим вперёд без страха.\",\n   \"1416\": \"Крольчиха в устройстве теряет свою метадушу и вот-вот погибнет! Освободите её.\",\n   \"1417\": \"В Проклятом лесу кишит множество падших существ — прорвитесь сквозь них, чтобы продолжить путь.\",\n@@ -1487,7 +1487,7 @@\n   \"1485\": \"на случай, если образец вырвется наружу и разрушит мою лабораторию.\",\n   \"1486\": \"Почему бы и нет? Вон какая ты громадина на кровати разлеглась!\",\n   \"1487\": \"Как ты могла стать такой?\",\n-  \"1488\": \"Почему вы всегда совершаете одну и ту же ошибку?\",\n+  \"1488\": \"Почему ты всегда совершаешь одну и ту же ошибку?\",\n   \"1489\": \"Почему эту мелюзгу уже вырубили до потери сознания, а на допросе так ничего и не вытянули?\",\n   \"1490\": \"Раньше я видела, как ты выполняешь задания в роли особого агента.\",\n   \"1491\": \"Я поймала образец этим устройством, когда изучала заражённого духовного зверя, чтобы обездвижить его.\",\n@@ -1692,10 +1692,10 @@\n   \"1690\": \"Поразмысли над этим. Что вообще значит твоё «невинные»?\",\n   \"1691\": \"Да.\",\n   \"1692\": \"Если какое-то место подвергнется нападению, энергия соберётся там, чтобы отразить дальнейшие атаки.\",\n-  \"1693\": \"Если хотите, можете понаблюдать за этой битвой вместе со мной.\",\n+  \"1693\": \"Если хочешь, можешь понаблюдать за этой битвой вместе со мной.\",\n   \"1694\": \"Если ты будешь продолжать в том же духе, рано или поздно умрёшь там, как пушечное мясо.\",\n-  \"1695\": \"Если вы нашли какую-нибудь ценную информацию — я на это надеюсь — пожалуйста, покажите мне.\",\n-  \"1696\": \"Если вы нашли трещину... попробуйте ударить по щиту оттуда.\",\n+  \"1695\": \"Если ты нашла какую-нибудь ценную информацию — я на это надеюсь — пожалуйста, покажи мне.\",\n+  \"1696\": \"Если ты нашла трещину... попробуй ударить по щиту оттуда.\",\n   \"1697\": \"Если она действительно причина, война скоро закончится.\",\n   \"1698\": \"Если выложить одиннадцать Звёздных камней Вавилона вдоль этого барьера,\",\n   \"1699\": \"Если увидите погоню Лиги Стражей — сразу бегите, не переживайте за нас.\",\n@@ -1947,7 +1947,7 @@\n   \"1945\": \"Поблизости больше нет стражников — говорят, Чёрная Кошка вскоре после поимки сбежала.\",\n   \"1946\": \"Мы понятия не имеем, что происходит в Туманном каньоне, и я не уверена, сработает ли заклинание телепортации.\",\n   \"1947\": \"Туман рассеялся, и влияние тёмной энергии начало ослабевать,\",\n-  \"1948\": \"если мы преодолеем ограничение мощности Метаядра, установленное тобой, Божество-Хранитель стихий.\",\n+  \"1948\": \"если мы преодолеем ограничение мощности Метаядра, установленное тобой, Божеством-Хранителем стихий.\",\n   \"1949\": \"Тогда не убивайте её!\",\n   \"1950\": \"Это оружие... предательница... неужели...\",\n   \"1951\": \"Эта энергия не может причинить мне вреда, но для тебя тогда она стала огромной нагрузкой на тело.\",\n@@ -2124,7 +2124,7 @@\n   \"2122\": \"Использовать предмет\",\n   \"2123\": \"Остановите тёмную энергию\",\n   \"2124\": \"Первое прохождение\",\n-  \"2125\": \"Нажмите [Start / Esc] ещё раз, чтобы вернуться в игру; нажмите [Вправо / 4], чтобы переключиться в режим предметов, и ещё раз — чтобы вернуться в режим оружия.\",\n+  \"2125\": \"Нажмите [Start] ещё раз, чтобы вернуться в игру; нажмите [Вправо], чтобы переключиться в режим предметов, и ещё раз — чтобы вернуться в режим оружия.\",\n   \"2126\": \"Переключение режима\",\n   \"2127\": \"Когда оружие достигнет нужного уровня, нажмите [RT], чтобы потратить средний запас SP и применить мощный навык.\",\n   \"2128\": \"Оглушите врага и нажмите [RB], чтобы добить его\",\n@@ -2147,7 +2147,7 @@\n   \"2145\": \"Нажмите [LB + X], чтобы подтянуться к врагу с помощью Якоря Смерти.\",\n   \"2146\": \"Нажмите [RB], чтобы добить оглушённого врага!\",\n   \"2147\": \"Нажмите [X], чтобы использовать выбранный предмет.\",\n-  \"2148\": \"Нажмите [Start / Esc], чтобы поставить игру на паузу — там можно открыть навыки оружия, рюкзак, задания, кодекс и многое другое.\",\n+  \"2148\": \"Нажмите [Start], чтобы поставить игру на паузу — там можно открыть навыки оружия, рюкзак, задания, кодекс и многое другое.\",\n   \"2149\": \"Нажмите [A], чтобы прыгнуть.\",\n   \"2150\": \"Нажмите [LB + A], чтобы применить Кошачье уклонение.\",\n   \"2151\": \"Нажмите [LB + LT], чтобы остановить выброс тёмной энергии, однако часть её запаса при этом будет потеряна.\",","previous_filename":""},"bc9fb1381708a5ee7f224ca66de1d293f580e0e1":{"sha":"bc9fb1381708a5ee7f224ca66de1d293f580e0e1","status":"renamed","additions":0,"deletions":0,"patch":"","previous_filename":"ru_texts.json"}},"stats":{"ru":{"keys":2231,"empty":0,"words":22895,"chars":152762,"long400":54},"en":{"keys":2231,"empty":0,"words":29245,"chars":165924,"long400":58},"zh":{"keys":2225,"empty":0,"words":2756,"chars":56683,"long400":9}},"zh_missing":[2225,2226,2227,2228,2229,2230],"same":3,"cards":{"s4":[{"keys":{"zh":174,"en":179,"ru":179},"zh":"米雪儿：你的失败是命中注定。","en":"Michelle Barbara","ru":"Мишель Барбара: Твоё поражение предрешено."},{"keys":{"zh":193,"en":199,"ru":199},"zh":"艾蔻：姐可以不费吹灰之力闪瞎你的狗眼。","en":"Echo Warrem:I can blind you like that!","ru":"Эхо Варрем: Не ослепни от моего сияния!"},{"keys":{"zh":250,"en":256,"ru":256},"zh":"艾雅：幼稚的孩子","en":"Aya: You childish kid","ru":"Ая: Ты жалкий ребёнок."}],"s5":[{"keys":{"zh":45,"en":46,"ru":46},"zh":"吸收上古英灵之力的锁链。无需装备，拥有它可以永久提升10%的链刃伤害","en":"A chain that absorbed the spirit of ancient heroes.  +10% damage of Chain blade.  Does not require you to equip it. ","ru":"Цепь, хранящая дух древних героев. Навсегда повышает урон Цепными клинками на 10%. Эффект действует без экипировки."},{"keys":{"zh":157,"en":160,"ru":160},"zh":"猫娘最喜欢的精致肉饼，吃了可以回复少量暗能值","en":"Meat pie that cat ladies fancy, can restore a small amount of dark energy. ","ru":"Изысканный мясной пирог, который обожают девушки-кошки; восстанавливает небольшое количество тёмной энергии."}]}}</script>
 </head>
 <body data-mode="pages">
 
 <aside class="sidebar" aria-label="Разделы">
   <div class="sb-logo">MYSTERIA</div>
-  <div class="sb-sub">Русская локализация · WIP 1</div>
+  <div class="sb-sub">Русская локализация · <span data-rel="tag">v1.0.1</span></div>
   <nav class="sb-nav" role="tablist" aria-label="Разделы презентации" aria-orientation="vertical">
-    <button class="sb-item" role="tab" data-i="0"><span class="n">01</span><span class="t">Обложка</span><span class="d">визитка перевода</span></button>
-    <button class="sb-item" role="tab" data-i="1"><span class="n">02</span><span class="t">Состав корпуса</span><span class="d">2 231 строка</span></button>
-    <button class="sb-item" role="tab" data-i="2"><span class="n">03</span><span class="t">Тех-аудит</span><span class="d">паритет языков</span></button>
-    <button class="sb-item" role="tab" data-i="3"><span class="n">04</span><span class="t">Диалоги</span><span class="d">примеры EN → RU</span></button>
-    <button class="sb-item" role="tab" data-i="4"><span class="n">05</span><span class="t">Предметы и релиз</span><span class="d">пак и дата</span></button>
-    <button class="sb-item" role="tab" data-i="5"><span class="n">06</span><span class="t">Русификатор</span><span class="d">постер</span></button>
+    <button class="sb-item" type="button" role="tab" data-i="0"><span class="n">01</span><span class="t">Обложка</span><span class="d">визитка перевода</span></button>
+    <button class="sb-item" type="button" role="tab" data-i="1"><span class="n">02</span><span class="t">Состав корпуса</span><span class="d"><span data-stat="ru.keys">2 231</span> строка</span></button>
+    <button class="sb-item" type="button" role="tab" data-i="2"><span class="n">03</span><span class="t">Тех-аудит</span><span class="d">паритет языков</span></button>
+    <button class="sb-item" type="button" role="tab" data-i="3"><span class="n">04</span><span class="t">Диалоги</span><span class="d">ZH → EN → RU</span></button>
+    <button class="sb-item" type="button" role="tab" data-i="4"><span class="n">05</span><span class="t">Предметы и релиз</span><span class="d">pak и установка</span></button>
+    <button class="sb-item" type="button" role="tab" data-i="5"><span class="n">06</span><span class="t">История текста</span><span class="d">коммиты ru_texts.json</span></button>
+    <button class="sb-item" type="button" role="tab" data-i="6"><span class="n">07</span><span class="t">Русификатор</span><span class="d">финал и релиз</span></button>
   </nav>
-  <div class="sb-foot"><span>2 231 строка</span><span>0 пустых</span></div>
+  <div class="sb-foot"><span><span data-stat="ru.keys">2 231</span> строка</span><span><span data-stat="ru.empty">0</span> пустых</span></div>
 </aside>
 
 <main class="stage" id="stage">
 
   <!-- 01 -->
-  <section class="slide" aria-label="Слайд 1 из 6 — обложка">
+  <section class="slide" aria-label="Слайд 1 из 7 — обложка">
     <div class="canvas cover">
-      <div class="cover-bg" data-bg style="background-image:url(assets/sprites/lisa.png)"></div>
+      <div class="cover-bg" data-bg style="background-image:url(assets/sprites/ella.png)"></div>
       <div class="cover-line"></div>
-      <div class="cover-art"><img data-sprite src="assets/sprites/lisa.png" alt="Спрайт персонажа"></div>
+      <div class="cover-art"><img data-sprite src="assets/sprites/ella.png" alt="Спрайт персонажа"></div>
       <div class="in">
         <div class="top au">
-          <div class="eyebrow"><i></i>Неофициальный фан-перевод • русский (EN → RU)</div>
-          <div class="pill wip">WIP 1</div>
+          <div class="eyebrow"><i></i>Неофициальный фан-перевод • EN / ZH → RU</div>
+          <div class="pill wip"><span data-rel="tag">v1.0.1</span><span class="new" data-new hidden>NEW</span></div>
         </div>
         <div class="hero">
           <div class="kicker au" style="--d:.12s">Mysteria ~Occult Shadows~</div>
           <h1 class="hero-word au" style="--d:.18s">MYSTERIA</h1>
           <div class="hero-sub au" style="--d:.28s">Русская локализация</div>
-          <div class="hero-hi au" style="--d:.36s"><span data-count="2231">2 231</span> строка переведена</div>
-          <div class="hero-meta au" style="--d:.44s"><span>Unreal Engine 4</span><i>•</i><span>недеструктивный мод (~mods)</span><i>•</i><span>пак 425 КБ</span></div>
+          <div class="hero-hi au" style="--d:.36s"><span data-stat="ru.keys">2 231</span> строка переведена</div>
+          <div class="hero-meta au" style="--d:.44s"><span>Unreal Engine 4</span><i>•</i><span>недеструктивный мод (~mods)</span><i>•</i><span>пак <span data-rel="sizekb">425 КБ</span></span></div>
+          <a class="btn au" style="--d:.5s" data-href="release" href="https://github.com/bylka882-png/MysRu/releases/tag/1.0.1" target="_blank" rel="noopener">Скачать релиз (GitHub Releases)</a>
         </div>
         <div class="grid3">
-          <div class="card stat au" style="--d:.52s"><div class="lb">Переведено строк</div><div class="val" data-count="2231">2 231</div><div class="note">EN и RU совпадают по числу ключей</div></div>
-          <div class="card stat au" style="--d:.6s"><div class="lb">Пустых переводов</div><div class="val g" data-count="0">0</div><div class="note">100% ключей заполнено</div></div>
-          <div class="card stat au" style="--d:.68s"><div class="lb">Слов RU / EN</div><div class="val" data-count="22902">22 902</div><div class="note">в EN — 29 245 слов</div></div>
+          <div class="card stat au" style="--d:.56s"><div class="lb">Переведено строк</div><div class="val" data-count="2231" data-stat-num="ru.keys">2 231</div><div class="note">EN и RU совпадают по числу ключей</div></div>
+          <div class="card stat au" style="--d:.62s"><div class="lb">Пустых переводов</div><div class="val g" data-count="0" data-stat-num="ru.empty">0</div><div class="note">100% ключей заполнено</div></div>
+          <div class="card stat au" style="--d:.68s"><div class="lb">Слов RU / EN</div><div class="val" data-count="22895" data-stat-num="ru.words">22 895</div><div class="note">в EN — <span data-stat="en.words">29 245</span> слов</div></div>
         </div>
-        <div class="foot au" style="--d:.76s"><span>MYSTERIA (RU) • WIP 1</span><span>21 дек 2026</span></div>
+        <div class="updline au" style="--d:.74s">
+          <span>Последнее обновление: <b data-upd="repo" title="Коммит репозитория">23 дек 2026, 02:49 UTC</b> <a data-upd="repo-link" href="https://github.com/bylka882-png/MysRu/commit/7d9a5ff060d00a027e392ad80b2316cf95ba58b2" target="_blank" rel="noopener">7d9a5ff</a></span>
+          <span>Текст RU: <b data-upd="text" title="Последний коммит texts/ru_texts.json">22 дек 2026, 22:43 UTC</b> <a data-upd="text-link" href="https://github.com/bylka882-png/MysRu/commit/d58d5b6386823b673bfec69feb90d857d9864f18" target="_blank" rel="noopener">d58d5b6</a></span>
+        </div>
+        <div class="foot au" style="--d:.8s"><span>MYSTERIA (RU) • <span data-rel="tag">v1.0.1</span></span><span data-rel="date">22 дек 2026</span></div>
       </div>
     </div>
   </section>
 
   <!-- 02 -->
-  <section class="slide" aria-label="Слайд 2 из 6 — состав корпуса">
+  <section class="slide" aria-label="Слайд 2 из 7 — состав корпуса">
     <div class="canvas">
       <div class="aura"></div>
       <div class="bgimg" data-bg style="background-image:url(assets/sprites/lanni.png)"></div>
       <div class="in">
         <div class="top au">
           <div class="eyebrow"><i></i>Структура корпуса • ru_texts.json</div>
-          <div class="pill">02 / 06</div>
+          <div class="pill">02 / 07</div>
         </div>
         <div class="head au" style="--d:.08s">
-          <h2 class="title">Состав корпуса — <b>2 231 строка</b></h2>
+          <h2 class="title">Состав корпуса — <b><span data-stat="ru.keys">2 231</span> строка</b></h2>
           <p class="sub">Эвристическое распределение по ключевым словам и длине строки — не разметка движка</p>
         </div>
         <div class="cols">
@@ -919,237 +1087,434 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
           </div>
           <div class="langcol">
             <div class="card langcard au" style="--d:.26s">
-              <div class="lhead"><b>Сравнение корпусов</b><span>EN → RU → ZH</span></div>
-              <div class="lrow"><span class="lc">EN</span><span class="lt"><span class="lf" style="--w:100%;--d:.3s"></span></span><span class="lv">2 231 строка</span></div>
-              <div class="lrow ru"><span class="lc">RU</span><span class="lt"><span class="lf" style="--w:100%;--d:.42s"></span></span><span class="lv">2 231 строка</span></div>
-              <div class="lrow zh"><span class="lc">ZH</span><span class="lt"><span class="lf" style="--w:99.7%;--d:.54s"></span></span><span class="lv">2 225 строк</span></div>
+              <div class="lhead"><b>Сравнение корпусов</b><span>ZH → EN → RU</span></div>
+              <div class="lrow" data-bar="en"><span class="lc">EN</span><span class="lt"><span class="lf" style="--w:100%;--d:.3s"></span></span><span class="lv"><span data-stat="en.keys">2 231</span> строка</span></div>
+              <div class="lrow ru" data-bar="ru"><span class="lc">RU</span><span class="lt"><span class="lf" style="--w:100%;--d:.42s"></span></span><span class="lv"><span data-stat="ru.keys">2 231</span> строка</span></div>
+              <div class="lrow zh" data-bar="zh"><span class="lc">ZH</span><span class="lt"><span class="lf" style="--w:99.7%;--d:.54s"></span></span><span class="lv"><span data-stat="zh.keys">2 225</span> строк</span></div>
             </div>
             <div class="card note-card au" style="--d:.34s">
               <span class="dot"></span>
-              <p><b>ZH:</b> 2 225 строк — ключей 2225–2230 нет в исходнике, это не потеря перевода.</p>
+              <p><b>ZH:</b> <span data-stat="zh.keys">2 225</span> строк — ключей <span data-stat="zh.missing">2225–2230</span> нет в исходнике, это не потеря перевода.</p>
             </div>
             <div class="card note-card au" style="--d:.42s">
               <span class="dot"></span>
-              <p><b>RU:</b> 22 902 слова и 152 783 символа против 29 245 слов в EN; пропущенных строк нет.</p>
+              <p><b>RU:</b> <span data-stat="ru.words">22 895</span> слов и <span data-stat="ru.chars">152 762</span> символа против <span data-stat="en.words">29 245</span> слов в EN; пропущенных строк нет.</p>
             </div>
           </div>
         </div>
-        <div class="foot au" style="--d:.5s"><span>MYSTERIA (RU) • WIP 1</span><span class="sw">Далее →</span></div>
+        <div class="foot au" style="--d:.5s"><span>MYSTERIA (RU) • <span data-rel="tag">v1.0.1</span></span><span class="sw">Далее →</span></div>
       </div>
     </div>
   </section>
 
   <!-- 03 -->
-  <section class="slide" aria-label="Слайд 3 из 6 — технический аудит">
+  <section class="slide" aria-label="Слайд 3 из 7 — технический аудит">
     <div class="canvas">
       <div class="aura"></div>
       <div class="bgimg left" data-bg style="background-image:url(assets/sprites/shayna.png)"></div>
       <div class="in">
         <div class="top au">
           <div class="eyebrow"><i></i>Проверка качества • RU pak</div>
-          <div class="pill">03 / 06</div>
+          <div class="pill">03 / 07</div>
         </div>
         <div class="head au" style="--d:.08s">
           <h2 class="title">Тех-аудит и <b>паритет языков</b></h2>
           <p class="sub">Сверка ru_texts.json с en_texts.json построчно; мод — отдельный pak в ~mods</p>
         </div>
         <div class="grid4">
-          <div class="card stat au" style="--d:.16s"><div class="lb">Всего строк</div><div class="val" data-count="2231">2 231</div><div class="note">EN и RU — 1:1 по ключам.</div></div>
-          <div class="card stat au" style="--d:.22s"><div class="lb">Пустых переводов</div><div class="val g" data-count="0">0</div><div class="note">RU заполнен на 100%.</div></div>
-          <div class="card stat au" style="--d:.28s"><div class="lb">Совпадений с EN</div><div class="val" data-count="3">3</div><div class="note">U-Secret Studio, JXMaster и шаблон сборки — переводить нечего.</div></div>
-          <div class="card stat au" style="--d:.34s"><div class="lb">Пакет мода</div><div class="val g" data-count="425" data-suffix=" КБ">425 КБ</div><div class="note">435 132 байта • pak для ~mods</div></div>
+          <div class="card stat au" style="--d:.16s"><div class="lb">Всего строк</div><div class="val" data-count="2231" data-stat-num="ru.keys">2 231</div><div class="note">EN и RU — 1:1 по ключам.</div></div>
+          <div class="card stat au" style="--d:.22s"><div class="lb">Пустых переводов</div><div class="val g" data-count="0" data-stat-num="ru.empty">0</div><div class="note">RU заполнен на 100%.</div></div>
+          <div class="card stat au" style="--d:.28s"><div class="lb">Совпадений с EN</div><div class="val" data-count="3" data-stat="same" data-stat-num="same">3</div><div class="note">U-Secret Studio, JXMaster и шаблон сборки — переводить нечего.</div></div>
+          <div class="card stat au" style="--d:.34s"><div class="lb">Пакет мода</div><div class="val g" data-count="425" data-suffix=" КБ" data-rel-count="kb">425 КБ</div><div class="note"><span data-rel="size">435 090 байт</span> • pak для ~mods</div></div>
         </div>
         <div class="card bullets au" style="--d:.42s">
           <p><b>Недеструктивно:</b> файл лежит в ~mods, оригинальные паки игры не тронуты.</p>
-          <p><b>Длинные тексты:</b> 54 строки длиннее 400 символов — лор и описания мира.</p>
-          <p><b>Источник цифр:</b> ru/en/zh_texts.json и pak в ~mods, сверено 21.12.2026.</p>
+          <p><b>Подпись .sig:</b> <code>Mystria-WindowsNoEditor.sig</code> → <code>Mystria-WindowsNoEditor_Ru_P.sig</code> — переименовать вместе с паком.</p>
+          <p><b>Длинные тексты:</b> <span data-stat="ru.long400">54</span> строки длиннее 400 символов — лор и описания мира.</p>
+          <p><b>Источник цифр:</b> ru/en/zh_texts.json и pak из релиза <span data-rel="tag">v1.0.1</span>; опциональный шрифт — <code>Mystria-WindowsNoEditor_FontSwap_P.pak</code>.</p>
         </div>
         <div class="strip au" style="--d:.5s">
           <span class="fn" data-copy="Mystria-WindowsNoEditor_Ru_P.pak" tabindex="0" role="button" title="Нажми, чтобы скопировать имя пака">Mystria-WindowsNoEditor_Ru_P.pak</span>
-          <span class="fs">435 132 байта • 2 231 строка</span>
+          <span class="fs"><span data-rel="size">435 090 байт</span> • <span data-stat="ru.keys">2 231</span> строка</span>
         </div>
-        <div class="foot au" style="--d:.58s"><span>MYSTERIA (RU) • WIP 1</span><span class="sw">Далее →</span></div>
+        <div class="foot au" style="--d:.58s"><span>MYSTERIA (RU) • <span data-rel="tag">v1.0.1</span></span><span class="sw">Далее →</span></div>
       </div>
     </div>
   </section>
 
   <!-- 04 -->
-  <section class="slide" aria-label="Слайд 4 из 6 — примеры перевода реплик">
+  <section class="slide" aria-label="Слайд 4 из 7 — примеры перевода реплик">
     <div class="canvas">
       <div class="aura"></div>
       <div class="bgimg" data-bg style="background-image:url(assets/sprites/aiya.png)"></div>
       <div class="in">
         <div class="top au">
-          <div class="eyebrow"><i></i>Примеры перевода • EN → RU</div>
-          <div class="pill">04 / 06</div>
+          <div class="eyebrow"><i></i>Примеры перевода • ZH → EN → RU</div>
+          <div class="pill">04 / 07</div>
         </div>
         <div class="head au" style="--d:.08s">
           <h2 class="title">Реплики <b>ключевых персонажей</b></h2>
-          <p class="sub">Строки взяты из ru_texts.json без правок; имена сведены по корпусу</p>
+          <p class="sub">Строки из zh / en / ru_texts.json по смысловым ключам; кривые места EN-порта помечены красным</p>
         </div>
         <div class="list3">
           <div class="card dcard au" style="--d:.16s">
             <div class="dhead">
-              <div class="ava" style="background-image:url(assets/sprites/shayna.png)"></div>
-              <div><div class="nm">Шейна</div><div class="rl">Страж Столии</div></div>
-              <span class="tag">ЛИГА</span>
+              <div class="ava" style="background-image:url(assets/sprites/michelle.png)"></div>
+              <div><div class="nm">Мишель Барбара</div><div class="rl">Божество Войны</div></div>
+              <span class="tag warn">EN: без реплики</span>
             </div>
-            <div class="line en" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать оригинал"><span class="lb">EN</span><p>Shayna: The Guardian of Stolia will protect the world.</p></div>
-            <div class="line ru" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать перевод"><span class="lb">RU</span><p>Шейна: Страж Столии защитит мир.</p></div>
+            <div class="line zh" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать оригинал ZH"><span class="lb">ZH</span><p data-card="s4-0" data-lang="zh">米雪儿：你的失败是命中注定。</p></div>
+            <div class="line en bad" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать оригинал EN"><span class="lb">EN</span><p data-card="s4-0" data-lang="en">Michelle Barbara</p><span class="lbadge">кривой порт</span></div>
+            <div class="line ru" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать перевод RU"><span class="lb">RU</span><p data-card="s4-0" data-lang="ru">Мишель Барбара: Твоё поражение предрешено.</p></div>
           </div>
           <div class="card dcard au" style="--d:.24s">
             <div class="dhead">
-              <div class="ava" style="background-image:url(assets/sprites/lanni.png)"></div>
-              <div><div class="nm">Ланни</div><div class="rl">Царица Вавилона</div></div>
-              <span class="tag">ВАВИЛОН</span>
+              <div class="ava mono">Э</div>
+              <div><div class="nm">Эхо Варрем</div><div class="rl">Хранительница Света</div></div>
+              <span class="tag warn">EN: потерян смысл</span>
             </div>
-            <div class="line en" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать оригинал"><span class="lb">EN</span><p>Yeah. . . I'm Lanni, queen of Babylon. I was once the Guardian Deity of the Elements and Nature.</p></div>
-            <div class="line ru" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать перевод"><span class="lb">RU</span><p>Ага... Я Ланни, царица Вавилона. Когда-то я была Божеством-хранителем стихий и природы.</p></div>
+            <div class="line zh" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать оригинал ZH"><span class="lb">ZH</span><p data-card="s4-1" data-lang="zh">艾蔻：姐可以不费吹灰之力闪瞎你的狗眼。</p></div>
+            <div class="line en bad" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать оригинал EN"><span class="lb">EN</span><p data-card="s4-1" data-lang="en">Echo Warrem:I can blind you like that!</p><span class="lbadge">кривой порт</span></div>
+            <div class="line ru" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать перевод RU"><span class="lb">RU</span><p data-card="s4-1" data-lang="ru">Эхо Варрем: Не ослепни от моего сияния!</p></div>
           </div>
           <div class="card dcard au" style="--d:.32s">
             <div class="dhead">
-              <div class="ava" style="background-image:url(assets/sprites/lisa.png)"></div>
-              <div><div class="nm">Лиза</div><div class="rl">Зам. командующего Лиги Стражей</div></div>
-              <span class="tag">ЛИГА</span>
+              <div class="ava" style="background-image:url(assets/sprites/aiya.png)"></div>
+              <div><div class="nm">Ая</div><div class="rl">Чёрная Тень</div></div>
+              <span class="tag warn">EN: неграмматично</span>
             </div>
-            <div class="line en" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать оригинал"><span class="lb">EN</span><p>I lived with Lisa who was a ten-year-old girl. She is the vice commander of the Guardian League.</p></div>
-            <div class="line ru" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать перевод"><span class="lb">RU</span><p>Я жила с Лизой с десяти лет. Она — заместитель командующего Лиги Стражей.</p></div>
+            <div class="line zh" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать оригинал ZH"><span class="lb">ZH</span><p data-card="s4-2" data-lang="zh">艾雅：幼稚的孩子</p></div>
+            <div class="line en bad" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать оригинал EN"><span class="lb">EN</span><p data-card="s4-2" data-lang="en">Aya: You childish kid</p><span class="lbadge">кривой порт</span></div>
+            <div class="line ru" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать перевод RU"><span class="lb">RU</span><p data-card="s4-2" data-lang="ru">Ая: Ты жалкий ребёнок.</p></div>
           </div>
         </div>
-        <div class="foot au" style="--d:.42s"><span>MYSTERIA (RU) • WIP 1</span><span class="sw">Далее →</span></div>
+        <div class="foot au" style="--d:.42s"><span>MYSTERIA (RU) • <span data-rel="tag">v1.0.1</span></span><span class="sw">Далее →</span></div>
       </div>
     </div>
   </section>
 
   <!-- 05 -->
-  <section class="slide" aria-label="Слайд 5 из 6 — предметы и релиз">
+  <section class="slide" aria-label="Слайд 5 из 7 — предметы и установка">
     <div class="canvas">
       <div class="aura"></div>
       <div class="bgimg left" data-bg style="background-image:url(assets/sprites/michelle_full.png)"></div>
       <div class="in">
         <div class="top au">
-          <div class="eyebrow"><i></i>Предметы и релиз • EN → RU</div>
-          <div class="pill">05 / 06</div>
+          <div class="eyebrow"><i></i>Предметы и установка • ZH → EN → RU</div>
+          <div class="pill">05 / 07</div>
         </div>
         <div class="head au" style="--d:.08s">
-          <h2 class="title">Предметы, <b>механики и релиз</b></h2>
-          <p class="sub">Описания предметов и способностей — числа, проценты и обозначения сохранены</p>
+          <h2 class="title">Предметы и <b>установка за 3 шага</b></h2>
+          <p class="sub">Сравнение описаний по ключам корпуса; числа, проценты и обозначения сохранены</p>
         </div>
-        <div class="list2">
-          <div class="card dcard au" style="--d:.16s">
-            <div class="dhead">
-              <div class="ava mono">I</div>
-              <div><div class="nm">Цепь древних героев</div><div class="rl">Бонус к урону Цепных клинков</div></div>
-              <span class="tag">АРТЕФАКТ</span>
+        <div class="s5body">
+          <div class="list2">
+            <div class="card dcard s5 au" style="--d:.16s">
+              <div class="dhead">
+                <div class="ava mono">I</div>
+                <div><div class="nm">Цепь древних героев</div><div class="rl">Бонус к урону Цепных клинков</div></div>
+                <span class="tag">АРТЕФАКТ</span>
+              </div>
+              <div class="line zh" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать оригинал ZH"><span class="lb">ZH</span><p data-card="s5-0" data-lang="zh">吸收上古英灵之力的锁链。无需装备，拥有它可以永久提升10%的链刃伤害</p></div>
+              <div class="line en bad" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать оригинал EN"><span class="lb">EN</span><p data-card="s5-0" data-lang="en">A chain that absorbed the spirit of ancient heroes. +10% damage of Chain blade. Does not require you to equip it.</p><span class="lbadge">нет «навсегда»</span></div>
+              <div class="line ru" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать перевод RU"><span class="lb">RU</span><p data-card="s5-0" data-lang="ru">Цепь, хранящая дух древних героев. Навсегда повышает урон Цепными клинками на 10%. Эффект действует без экипировки.</p></div>
             </div>
-            <div class="line en" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать оригинал"><span class="lb">EN</span><p>A chain that absorbed the spirit of ancient heroes. +10% damage of Chain blade. Does not require you to equip it.</p></div>
-            <div class="line ru" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать перевод"><span class="lb">RU</span><p>Цепь, хранящая дух древних героев. Навсегда повышает урон Цепными клинками на 10%. Эффект действует без экипировки.</p></div>
-          </div>
-          <div class="card dcard au" style="--d:.24s">
-            <div class="dhead">
-              <div class="ava mono">II</div>
-              <div><div class="nm">Мясной пирог</div><div class="rl">Восстановление тёмной энергии</div></div>
-              <span class="tag">ПРЕДМЕТ</span>
+            <div class="card dcard s5 au" style="--d:.24s">
+              <div class="dhead">
+                <div class="ava mono">II</div>
+                <div><div class="nm">Мясной пирог</div><div class="rl">Восстановление тёмной энергии</div></div>
+                <span class="tag">ПРЕДМЕТ</span>
+              </div>
+              <div class="line zh" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать оригинал ZH"><span class="lb">ZH</span><p data-card="s5-1" data-lang="zh">猫娘最喜欢的精致肉饼，吃了可以回复少量暗能值</p></div>
+              <div class="line en bad" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать оригинал EN"><span class="lb">EN</span><p data-card="s5-1" data-lang="en">Meat pie that cat ladies fancy, can restore a small amount of dark energy.</p><span class="lbadge">кривой EN</span></div>
+              <div class="line ru" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать перевод RU"><span class="lb">RU</span><p data-card="s5-1" data-lang="ru">Изысканный мясной пирог, который обожают девушки-кошки; восстанавливает небольшое количество тёмной энергии.</p></div>
             </div>
-            <div class="line en" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать оригинал"><span class="lb">EN</span><p>Meat pie that cat ladies fancy, can restore a small amount of dark energy.</p></div>
-            <div class="line ru" data-copy="" tabindex="0" role="button" title="Нажми, чтобы скопировать перевод"><span class="lb">RU</span><p>Изысканный мясной пирог, который обожают девушки-кошки; восстанавливает небольшое количество тёмной энергии.</p></div>
+          </div>
+          <div class="s5side">
+            <div class="card steps au" style="--d:.32s">
+              <h3>Установка за 3 шага</h3>
+              <ol class="steplist">
+                <li><span class="stepn">1</span><span>Скачай архив из <a data-href="allreleases" href="https://github.com/bylka882-png/MysRu/releases" target="_blank" rel="noopener">GitHub Releases</a>.</span></li>
+                <li><span class="stepn">2</span><span>Скопируй <code>Mystria-WindowsNoEditor_Ru_P.pak</code> и переименованный <code>Mystria-WindowsNoEditor.sig</code> → <code>Mystria-WindowsNoEditor_Ru_P.sig</code> в папку <code>~mods</code>.</span></li>
+                <li><span class="stepn">3</span><span>Выбери <b>русский язык</b> в настройках игры.</span></li>
+              </ol>
+              <div class="sfoot">
+                <span class="opt">Опционально: шрифт <b>Mystria-WindowsNoEditor_FontSwap_P.pak</b> — положить в <code>~mods</code> рядом, если нужен другой шрифт.</span>
+                <a class="mini" data-href="fontswap" href="#" hidden target="_blank" rel="noopener">Скачать FontSwap</a>
+                <button class="mini" type="button" data-copy="Mystria-WindowsNoEditor_Ru_P.pak">Скопировать имя пака</button>
+              </div>
+            </div>
+            <div class="release au" style="--d:.38s">
+              <div class="relmain">
+                <div class="k">НЕОФИЦИАЛЬНЫЙ ФАН-ПЕРЕВОД (NON-COMMERCIAL)</div>
+                <div class="brand">MYSTERIA<small>~OCCULT SHADOWS~</small></div>
+                <div class="hint">Релиз <b data-rel="tag">v1.0.1</b> от <span data-rel="date">22 дек 2026</span> • <span data-rel="dl">2 скачивания</span></div>
+              </div>
+              <div class="rt">
+                <button class="ver" type="button" data-rel-modal aria-haspopup="dialog" aria-controls="relModal" title="Что изменилось в релизе"><span data-rel="tag">v1.0.1</span><span class="new" data-new hidden>NEW</span></button>
+                <div class="d"><span data-rel="size">435 090 байт</span> • <span data-rel="sizekb">425 КБ</span></div>
+              </div>
+              <div class="relacts">
+                <a class="btn sm" data-href="download" href="https://github.com/bylka882-png/MysRu/releases/download/1.0.1/Mystria-WindowsNoEditor_Ru_P.pak" target="_blank" rel="noopener">Скачать .pak</a>
+                <a class="btn sm ghost" data-href="release" href="https://github.com/bylka882-png/MysRu/releases/tag/1.0.1" target="_blank" rel="noopener">GitHub Releases</a>
+                <button class="mini" type="button" data-copy="Mystria-WindowsNoEditor_Ru_P.pak">Скопировать имя пака</button>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="release au" style="--d:.34s">
-          <div>
-            <div class="k">НЕОФИЦИАЛЬНЫЙ ФАН-ПЕРЕВОД (NON-COMMERCIAL)</div>
-            <div class="brand">MYSTERIA<small>~OCCULT SHADOWS~</small></div>
-            <div class="hint">Скопируй pak в ~mods • Оригинал игры не тронут</div>
-          </div>
-          <div class="rt">
-            <div><div class="w">WIP 1</div><div class="d">21 дек 2026</div></div>
-          </div>
-        </div>
-        <div class="foot au" style="--d:.44s"><span>MYSTERIA (RU) • WIP 1</span><span class="sw">Далее →</span></div>
+        <div class="foot au" style="--d:.46s"><span>MYSTERIA (RU) • <span data-rel="tag">v1.0.1</span></span><span class="sw">Далее →</span></div>
       </div>
     </div>
   </section>
 
   <!-- 06 -->
-  <section class="slide" aria-label="Слайд 6 из 6 — русификатор">
+  <section class="slide" aria-label="Слайд 6 из 7 — история текста">
+    <div class="canvas">
+      <div class="aura"></div>
+      <div class="bgimg left" data-bg style="background-image:url(assets/sprites/lanni.png)"></div>
+      <div class="in">
+        <div class="top au">
+          <div class="eyebrow"><i></i>История текста • texts/ru_texts.json</div>
+          <div class="pill">06 / 07</div>
+        </div>
+        <div class="head au" style="--d:.08s">
+          <h2 class="title">История правок <b>русского текста</b></h2>
+          <p class="sub">Коммиты файла ru_texts.json из GitHub Commits API: дата, хеш, описание и визуальный diff по кнопке</p>
+        </div>
+        <div class="histbody au" style="--d:.16s">
+          <div class="lasttext" id="histLast">
+            <span>Последняя правка текста: <b id="histDate">22 дек 2026, 22:43 UTC</b></span>
+            <a id="histSha" href="https://github.com/bylka882-png/MysRu/commit/d58d5b6386823b673bfec69feb90d857d9864f18" target="_blank" rel="noopener">d58d5b6</a>
+            <span id="histTitle">«1.0.1 правки стилистики, кавычек и единообразия названий»</span>
+            <span class="hstat" data-fetched="hist">встроенный снимок</span>
+          </div>
+          <div class="commitlist" id="commitList" tabindex="0" aria-label="Список коммитов texts/ru_texts.json"></div>
+        </div>
+        <div class="foot au" style="--d:.3s"><span>MYSTERIA (RU) • <span data-rel="tag">v1.0.1</span></span><span class="sw">Далее →</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="slide" aria-label="Слайд 7 из 7 — русификатор">
     <div class="canvas six">
       <div class="six-glow"></div>
       <div class="six-wordwrap" aria-hidden="true"><div class="six-word">РУСИФИКАТОР</div></div>
       <div class="six-scrim"></div>
-      <div class="six-art"><img data-sprite src="assets/sprites/lisa.png" alt=""></div>
+      <div class="six-art"><img data-sprite src="assets/sprites/ella.png" alt=""></div>
       <div class="in">
         <div class="top au">
-          <div class="eyebrow"><i></i>Финал • Русификатор</div>
-          <div class="pill wip">06 / 06</div>
+          <div class="eyebrow"><i></i>Финал • Русификатор • <span data-rel="tag">v1.0.1</span></div>
+          <div class="pill wip">07 / 07<span class="new" data-new hidden>NEW</span></div>
         </div>
         <div class="six-copy">
           <div class="six-kicker au" style="--d:.3s">Mysteria ~Occult Shadows~</div>
-          <p class="six-lead au" style="--d:.38s"><b>2 231 строка</b> переведена, пустых — <b>0</b>.<br>Пак <b>425 КБ</b> кладётся в <b>~mods</b>.</p>
-          <button class="btn au" id="copyPak" style="--d:.46s" data-copy="Mystria-WindowsNoEditor_Ru_P.pak">Скопировать имя пака</button>
+          <p class="six-lead au" style="--d:.38s"><b><span data-stat="ru.keys">2 231</span> строка</b> переведена, пустых — <b><span data-stat="ru.empty">0</span></b>.<br>Пак <b><span data-rel="sizekb">425 КБ</span></b> кладётся в <b>~mods</b>; актуальный релиз — <b data-rel="tag">v1.0.1</b>.</p>
+          <div class="ctarow au" style="--d:.46s">
+            <a class="btn" data-href="download" href="https://github.com/bylka882-png/MysRu/releases/download/1.0.1/Mystria-WindowsNoEditor_Ru_P.pak" target="_blank" rel="noopener">Скачать релиз (Ru_P.pak)</a>
+          </div>
+          <div class="ctalinks au" style="--d:.52s">
+            <a data-href="release" href="https://github.com/bylka882-png/MysRu/releases/tag/1.0.1" target="_blank" rel="noopener">Страница релиза</a>
+            <a data-href="fontswap" href="#" hidden target="_blank" rel="noopener">Шрифт FontSwap (опционально)</a>
+            <a href="https://github.com/bylka882-png/MysRu/issues/new" target="_blank" rel="noopener">Нашли опечатку? Сообщить в Issues</a>
+          </div>
         </div>
-        <div class="foot au" style="--d:.54s"><span>MYSTERIA (RU) • WIP 1</span><button class="linkbtn sw" data-goto="0">В начало</button></div>
+        <div class="foot au" style="--d:.6s"><span>MYSTERIA (RU) • <span data-rel="tag">v1.0.1</span> • <span data-rel="date">22 дек 2026</span></span><button class="linkbtn sw" type="button" data-goto="0">В начало</button></div>
       </div>
     </div>
   </section>
 
 </main>
 
-<button class="gear" id="gear" aria-label="Настройки" aria-expanded="false" aria-controls="sheet">
+<button class="gear" id="gear" type="button" aria-label="Настройки" aria-expanded="false" aria-controls="sheet">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <circle cx="12" cy="12" r="3"></circle>
     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
   </svg>
 </button>
 
+<div class="modesw" id="modesw" role="group" aria-label="Режим отображения">
+  <button type="button" data-sw="pages" aria-pressed="true">Слайд</button>
+  <button type="button" data-sw="scroll" aria-pressed="false">Лента</button>
+</div>
+
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet-head">
       <h2 id="sheetTitle">Настройки</h2>
-      <button id="sheetClose" aria-label="Закрыть настройки">×</button>
+      <button id="sheetClose" type="button" aria-label="Закрыть настройки">×</button>
     </div>
     <div class="sheet-body">
       <div class="sheet-lb">Режим просмотра</div>
       <div class="modes" id="modes">
-        <button class="mode" data-mode="pages" aria-pressed="false">Страницы<small>листать вбок</small></button>
-        <button class="mode" data-mode="tabs" aria-pressed="false">Вкладки<small>сайдбар</small></button>
-        <button class="mode" data-mode="scroll" aria-pressed="false">Лента<small>листать вниз</small></button>
+        <button class="mode" type="button" data-mode="pages" aria-pressed="false">Страницы<small>листать вбок</small></button>
+        <button class="mode" type="button" data-mode="tabs" aria-pressed="false">Вкладки<small>сайдбар</small></button>
+        <button class="mode" type="button" data-mode="scroll" aria-pressed="false">Лента<small>листать вниз</small></button>
       </div>
       <div class="sheet-lb">Спрайт персонажа — <span id="spriteName"></span></div>
       <div class="sprites" id="sprites"></div>
+      <div class="sheet-lb" style="margin-top:22px">Имя пака</div>
+      <div class="sheet-copy">
+        <code>Mystria-WindowsNoEditor_Ru_P.pak</code>
+        <button class="mini" type="button" data-copy="Mystria-WindowsNoEditor_Ru_P.pak">Скопировать имя пака</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="relModal" hidden>
+  <div class="sheet-card relsheet" role="dialog" aria-modal="true" aria-labelledby="relTitle">
+    <div class="sheet-head">
+      <h2 id="relTitle">Релиз <span data-rel="tag">v1.0.1</span></h2>
+      <button id="relClose" type="button" aria-label="Закрыть окно релиза">×</button>
+    </div>
+    <div class="relbody" id="relBody">
+      <div class="relmeta">
+        <span>Дата: <b data-rel="date">22 дек 2026</b></span>
+        <span>Пак: <b data-rel="size">435 090 байт</b> · <b data-rel="sizekb">425 КБ</b></span>
+        <span>Скачиваний: <b data-rel="dl">2 скачивания</b></span>
+      </div>
+      <div id="relMd"></div>
+      <div class="relmore">
+        <div class="ctarow">
+          <a class="btn sm" data-href="download" href="https://github.com/bylka882-png/MysRu/releases/download/1.0.1/Mystria-WindowsNoEditor_Ru_P.pak" target="_blank" rel="noopener">Скачать .pak</a>
+          <a class="btn sm ghost" data-href="release" href="https://github.com/bylka882-png/MysRu/releases/tag/1.0.1" target="_blank" rel="noopener">Страница релиза</a>
+          <a class="btn sm ghost" data-href="allreleases" href="https://github.com/bylka882-png/MysRu/releases" target="_blank" rel="noopener">Все релизы</a>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
 <div class="ui">
-  <button class="arrow prev" id="prev" aria-label="Предыдущий слайд">‹</button>
-  <button class="arrow next" id="next" aria-label="Следующий слайд">›</button>
+  <button class="arrow prev" id="prev" type="button" aria-label="Предыдущий слайд">‹</button>
+  <button class="arrow next" id="next" type="button" aria-label="Следующий слайд">›</button>
   <div class="dots" id="dots" role="tablist" aria-label="Слайды"></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script>
 (() => {
+  'use strict';
+  const DEV = typeof dev_tools !== 'undefined' && !!dev_tools;
+  const REPO = 'https://github.com/bylka882-png/MysRu';
+  const API = 'https://api.github.com/repos/bylka882-png/MysRu';
+  const RAW = 'https://raw.githubusercontent.com/bylka882-png/MysRu/main/texts/';
+  const TTL = 12 * 60 * 1000;
   const SPRITES = [
-    ['lisa', 'Лиза'], ['shayna', 'Шейна'], ['lanni', 'Ланни'], ['aiya', 'Ая'],
-    ['chris', 'Крис'], ['blue', 'Blue'], ['michelle', 'Мишель'], ['ella', 'Элла'],
-    ['hese', 'Хесе'], ['night', 'Ночной посланник'], ['gothic_death', 'Готическая тень'],
-    ['michelle_full', 'Мишель — полный рост'], ['death_full', 'Тень Смерти — полный рост']
+    ['ella', 'Элла'], ['lisa', 'Лиза'], ['michelle', 'Мишель'], ['michelle_full', 'Мишель — полный рост'],
+    ['aiya', 'Ая'], ['shayna', 'Шейна'], ['lanni', 'Ланни'], ['chris', 'Крис'], ['blue', 'Blue'],
+    ['hese', 'Хесе'], ['night', 'Ночной посланник'], ['gothic_death', 'Готическая тень'], ['death_full', 'Тень Смерти — полный рост']
   ];
-  const stage = document.getElementById('stage');
+  const CARD_KEYS = {
+    's4-0': { zh: 174, en: 179, ru: 179 },
+    's4-1': { zh: 193, en: 199, ru: 199 },
+    's4-2': { zh: 250, en: 256, ru: 256 },
+    's5-0': { zh: 45, en: 46, ru: 46 },
+    's5-1': { zh: 157, en: 160, ru: 160 }
+  };
+  const LANGS = ['ru', 'en', 'zh'];
+  const MON = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+
+  const $ = id => document.getElementById(id);
+  const stage = $('stage');
   const slides = [...stage.querySelectorAll('.slide')];
   const sbItems = [...document.querySelectorAll('.sb-item')];
-  const dotsBox = document.getElementById('dots');
-  const prev = document.getElementById('prev');
-  const next = document.getElementById('next');
-  const sheet = document.getElementById('sheet');
-  const gear = document.getElementById('gear');
-  const spriteName = document.getElementById('spriteName');
-  const spritesBox = document.getElementById('sprites');
-  const modesBox = document.getElementById('modes');
-  const copyBtn = document.getElementById('copyPak');
+  const dotsBox = $('dots');
+  const prev = $('prev');
+  const next = $('next');
+  const sheet = $('sheet');
+  const gear = $('gear');
+  const spriteName = $('spriteName');
+  const spritesBox = $('sprites');
+  const modesBox = $('modes');
+  const modesw = $('modesw');
+  const relModal = $('relModal');
+  const relClose = $('relClose');
+  const relMd = $('relMd');
+  const commitList = $('commitList');
+  const histDate = $('histDate');
+  const histSha = $('histSha');
+  const histTitle = $('histTitle');
+  const toastEl = $('toast');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // virtual canvas: short side 1920px, long side follows the free box aspect, then scaled to fit
+
+  /* ---------- embedded fallback snapshot ---------- */
+  let FB = null;
+  try { FB = JSON.parse($('fallbackData').textContent); } catch (e) { FB = null; }
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const state = {
+    release: FB && FB.release ? clone(FB.release) : null,
+    releases: FB && FB.releases ? clone(FB.releases) : [],
+    repoCommit: FB && FB.repo_commit ? clone(FB.repo_commit) : null,
+    textCommits: FB && FB.text_commits ? clone(FB.text_commits) : [],
+    patches: FB && FB.patches ? clone(FB.patches) : {},
+    stats: FB && FB.stats ? clone(FB.stats) : { ru: { keys: 0, empty: 0, words: 0, chars: 0, long400: 0 }, en: { keys: 0, empty: 0, words: 0, chars: 0, long400: 0 }, zh: { keys: 0, empty: 0, words: 0, chars: 0, long400: 0 } },
+    zhMissing: FB && FB.zh_missing ? FB.zh_missing.slice() : [],
+    same: FB && typeof FB.same === 'number' ? FB.same : 0,
+    shownCommits: ''
+  };
+  const texts = { ru: null, en: null, zh: null };
+
+  /* ---------- format helpers ---------- */
+  const fmt = n => String(Math.round(+n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const pad2 = n => String(n).padStart(2, '0');
+  const validDate = iso => { const d = new Date(iso); return isNaN(d.getTime()) ? null : d; };
+  function fmtDate(iso) {
+    const d = validDate(iso);
+    return d ? `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}` : '';
+  }
+  function fmtDateTime(iso) {
+    const d = validDate(iso);
+    return d ? `${fmtDate(iso)}, ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())} UTC` : '';
+  }
+  function pluralWord(n, forms) {
+    const a = Math.abs(n) % 100, b = a % 10;
+    return a > 10 && a < 20 ? forms[2] : b === 1 ? forms[0] : b > 1 && b < 5 ? forms[1] : forms[2];
+  }
+  function fmtRanges(arr) {
+    const out = [];
+    let s = null, p = null;
+    for (const n of arr) {
+      if (s === null) { s = p = n; }
+      else if (n === p + 1) { p = n; }
+      else { out.push(s === p ? String(s) : s + '–' + p); s = p = n; }
+    }
+    if (s !== null) out.push(s === p ? String(s) : s + '–' + p);
+    return out.join(', ');
+  }
+  const safeUrl = (u, fb) => (typeof u === 'string' && /^https:\/\//i.test(u)) ? u : fb;
+  const timeNow = () => { const d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
+  const el = (tag, cls) => { const n = document.createElement(tag); if (cls) n.className = cls; return n; };
+
+  /* ---------- cache with timestamp (localStorage, sessionStorage fallback) ---------- */
+  function cacheGet(k, ttl) {
+    for (const st of [localStorage, sessionStorage]) {
+      try {
+        const raw = st.getItem('mys-cache:' + k);
+        if (!raw) continue;
+        const o = JSON.parse(raw);
+        if (o && o.t && Date.now() - o.t <= (ttl || TTL)) return o.d;
+      } catch (e) { /* ignore broken storage */ }
+    }
+    return null;
+  }
+  function cacheSet(k, d) {
+    const raw = JSON.stringify({ t: Date.now(), d });
+    try { localStorage.setItem('mys-cache:' + k, raw); return; } catch (e) { /* quota / private mode */ }
+    try { sessionStorage.setItem('mys-cache:' + k, raw); } catch (e) { /* ignore */ }
+  }
+  async function req(url, accept) {
+    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const tm = ctl ? setTimeout(() => ctl.abort(), 9000) : 0;
+    try {
+      const opt = { headers: accept ? { Accept: accept } : {} };
+      if (ctl) opt.signal = ctl.signal;
+      return await fetch(url, opt);
+    } finally { clearTimeout(tm); }
+  }
+
+  /* ---------- fit: virtual canvas + type scale until nothing clips ---------- */
   const K = 1920;
   function fit() {
     slides.forEach(sl => {
@@ -1162,7 +1527,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
       c.style.width = (w * k).toFixed(1) + 'px';
       c.style.height = (h * k).toFixed(1) + 'px';
       c.style.setProperty('--sc', sc.toFixed(5));
-      c.style.setProperty('--gear', (52 / sc).toFixed(1) + 'px');
+      c.style.setProperty('--gear', DEV ? (52 / sc).toFixed(1) + 'px' : '0px');
       c.style.setProperty('--side', (60 / sc).toFixed(1) + 'px');
       const flat = ar > 1.5 && h < 560;
       const layout = c.dataset.ar = flat ? 'flat' : ar < .93 ? 'portrait' : ar < 1.45 ? 'mid' : ar > 2.05 ? 'ultra' : 'wide';
@@ -1174,13 +1539,13 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
         const clips = () => {
           if (inn.scrollHeight > inn.clientHeight + 1) return true;
           const cr = c.getBoundingClientRect();
-          if ([...inn.children].some(el => {
-            if (getComputedStyle(el).display === 'none') return false;
-            const r = el.getBoundingClientRect();
+          if ([...inn.children].some(n => {
+            if (getComputedStyle(n).display === 'none') return false;
+            const r = n.getBoundingClientRect();
             return r.bottom > cr.bottom + 1.5 || r.top < cr.top - 1.5;
           })) return true;
-          return [...c.querySelectorAll('.card,.release,.strip,.hero')].some(el =>
-            getComputedStyle(el).display !== 'none' && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1));
+          return [...c.querySelectorAll('.card,.release,.strip,.hero,.s5body,.s5side,.histbody,.list3,.list2')].some(n =>
+            getComputedStyle(n).display !== 'none' && (n.scrollHeight > n.clientHeight + 1 || n.scrollWidth > n.clientWidth + 1));
         };
         if (flat) {
           c.style.removeProperty('--pu');
@@ -1202,43 +1567,45 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
       if (psvg) psvg.setAttribute('viewBox', layout === 'portrait' ? '340 120 320 320' : '0 0 1000 560');
     });
   }
+
   const store = {
-    get(k, d) { try { return localStorage.getItem(k) || d } catch { return d } },
-    set(k, v) { try { localStorage.setItem(k, v) } catch {} }
+    get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
   };
 
-  let cur = 0, mode = 'pages', sprite = 'lisa', pickerBuilt = false, lockTo = 0, down = null;
-  const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  let cur = 0, mode = 'pages', sprite = 'ella', pickerBuilt = false, lockTo = 0, down = null;
+  const normMode = m => m === 'scroll' ? 'scroll' : (m === 'tabs' && DEV) ? 'tabs' : 'pages';
 
   /* ---- counters ---- */
   function runCounts(slide) {
-    slide.querySelectorAll('[data-count]').forEach(el => {
-      const target = +el.dataset.count, suffix = el.dataset.suffix || '';
-      cancelAnimationFrame(el._raf);
-      if (reduce) { el.textContent = fmt(target) + suffix; return; }
+    slide.querySelectorAll('[data-count]').forEach(n => {
+      const target = +n.dataset.count, suffix = n.dataset.suffix || '';
+      cancelAnimationFrame(n._raf);
+      if (reduce) { n.textContent = fmt(target) + suffix; return; }
       const t0 = performance.now(), dur = 1100;
       const tick = t => {
         const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-        el.textContent = fmt(Math.round(target * e)) + suffix;
-        if (p < 1) el._raf = requestAnimationFrame(tick);
+        n.textContent = fmt(Math.round(target * e)) + suffix;
+        if (p < 1) n._raf = requestAnimationFrame(tick);
       };
-      el._raf = requestAnimationFrame(tick);
+      n._raf = requestAnimationFrame(tick);
     });
   }
 
   /* ---- pie ---- */
   const pie = document.querySelector('.piecard');
   const pz = pie && pie.querySelector('.pz');
-  const pcNum = document.getElementById('pcNum');
-  const pcTxt = document.getElementById('pcTxt');
+  const pcNum = $('pcNum');
+  const pcTxt = $('pcTxt');
   const PIE = [['1 097', '49,2%', '#b39dff'], ['844', '37,8%', '#38bdf8'], ['232', '10,4%', '#fb3b6d'], ['58', '2,6%', '#2ee6b0']];
+  let pieTotal = '2 231';
   function hotSeg(i) {
     if (!pie) return;
     const on = i != null && PIE[i];
     pie.classList.toggle('hot', !!on);
     pz.classList.toggle('hot', !!on);
     pie.querySelectorAll('[data-i]').forEach(n => n.classList.toggle('hi', on && n.dataset.i === String(i)));
-    pcNum.textContent = on ? PIE[i][0] : '2 231';
+    pcNum.textContent = on ? PIE[i][0] : pieTotal;
     pcTxt.textContent = on ? PIE[i][1] : 'строка';
     pcNum.setAttribute('fill', on ? PIE[i][2] : '#fff');
   }
@@ -1249,7 +1616,6 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
   }
 
   /* ---- toast / copy ---- */
-  const toastEl = document.getElementById('toast');
   let toastT = 0;
   function toast(msg) {
     toastEl.textContent = msg;
@@ -1257,24 +1623,29 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
     clearTimeout(toastT);
     toastT = setTimeout(() => toastEl.classList.remove('show'), 1800);
   }
-  function copyText(t) {
-    const done = () => toast('Скопировано: ' + (t.length > 42 ? t.slice(0, 40) + '…' : t));
+  function copyText(t, ok) {
+    const done = () => { if (ok) ok(true); toast('Скопировано: ' + (t.length > 42 ? t.slice(0, 40) + '…' : t)); };
     const fb = () => {
       const ta = document.createElement('textarea');
-      ta.value = t; ta.style.cssText = 'position:fixed;opacity:0';
+      ta.value = t; ta.style.cssText = 'position:fixed;opacity:0;left:-9999px';
       document.body.append(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch { toast('Не удалось скопировать'); }
+      let works = false;
+      try { works = document.execCommand('copy'); } catch (e) { works = false; }
       ta.remove();
+      if (works) done(); else { if (ok) ok(false); toast('Не удалось скопировать'); }
     };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fb); else fb();
   }
   document.addEventListener('click', e => {
     const cp = e.target.closest('[data-copy]');
-    if (!cp || cp.id === 'copyPak') return;
+    if (!cp) return;
     e.preventDefault();
-    copyText(cp.dataset.copy || (cp.querySelector('p') || cp).textContent.trim());
-    cp.classList.add('flash');
-    setTimeout(() => cp.classList.remove('flash'), 650);
+    const txt = cp.dataset.copy || (cp.querySelector('p') || cp).textContent.trim();
+    copyText(txt, ok => {
+      if (!ok) return;
+      cp.classList.add('flash');
+      setTimeout(() => cp.classList.remove('flash'), 650);
+    });
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -1282,35 +1653,10 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
     if (cp) { e.preventDefault(); cp.click(); }
   });
 
-  /* ---- copy pak name ---- */
-  let copyT = 0;
-  copyBtn.addEventListener('click', () => {
-    const done = ok => {
-      if (!ok) return;
-      copyBtn.textContent = 'Скопировано';
-      copyBtn.classList.add('done', 'flash');
-      setTimeout(() => copyBtn.classList.remove('flash'), 650);
-      clearTimeout(copyT);
-      copyT = setTimeout(() => { copyBtn.textContent = 'Скопировать имя пака'; copyBtn.classList.remove('done'); }, 1600);
-    };
-    const fb = () => {
-      const ta = document.createElement('textarea');
-      ta.value = copyBtn.dataset.copy;
-      ta.style.cssText = 'position:fixed;opacity:0';
-      document.body.append(ta);
-      ta.select();
-      let ok = false;
-      try { ok = document.execCommand('copy'); } catch {}
-      ta.remove();
-      done(ok);
-    };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(copyBtn.dataset.copy).then(() => done(true), fb);
-    else fb();
-  });
-
   /* ---- slides ---- */
   const dots = slides.map((_, i) => {
     const b = document.createElement('button');
+    b.type = 'button';
     b.className = 'dot';
     b.setAttribute('aria-label', `Слайд ${i + 1}`);
     b.onclick = () => go(i);
@@ -1351,7 +1697,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
   /* ---- drag + wheel (pages mode) ---- */
   stage.addEventListener('pointerdown', e => {
     if (mode !== 'pages' || e.pointerType === 'touch' || e.button !== 0) return;
-    if (e.target.closest('button,[data-copy],[data-goto],a')) return;
+    if (e.target.closest('button,[data-copy],[data-goto],a,.commitlist,.diffbox')) return;
     down = { x: e.clientX, left: stage.scrollLeft, moved: false };
   });
   function moveDrag(e) {
@@ -1384,6 +1730,14 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 
   let wheelLock = 0;
   stage.addEventListener('wheel', e => {
+    // scrollable areas inside the slides (commit history, diffs) consume the wheel themselves
+    const sc = e.target.closest ? e.target.closest('.commitlist,.diffbox') : null;
+    if (sc && sc.scrollHeight > sc.clientHeight + 1) {
+      e.preventDefault();
+      const step = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      sc.scrollTop += step;
+      return;
+    }
     if (mode !== 'pages' || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
     e.preventDefault();
     const now = performance.now();
@@ -1436,18 +1790,19 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 
   /* ---- mode ---- */
   function setMode(m) {
-    mode = m;
-    document.body.dataset.mode = m;
-    store.set('mys-mode', m);
+    mode = normMode(m);
+    document.body.dataset.mode = mode;
+    store.set('mys-mode', mode);
     down = null; lockTo = 0;
     stage.style.scrollSnapType = ''; stage.style.scrollBehavior = '';
     document.body.classList.remove('dragging');
-    [...modesBox.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    [...modesBox.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    if (modesw) [...modesw.querySelectorAll('[data-sw]')].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sw === (mode === 'scroll' ? 'scroll' : 'pages'))));
     stage.scrollTo({ left: 0, top: 0 });
     paint();
     fit();
-    if (m === 'pages') stage.scrollLeft = cur * stage.clientWidth;
-    if (m === 'scroll') slides[cur].scrollIntoView({ block: 'start' });
+    if (mode === 'pages') stage.scrollLeft = cur * stage.clientWidth;
+    if (mode === 'scroll') slides[cur].scrollIntoView({ block: 'start' });
   }
 
   /* ---- sprite ---- */
@@ -1455,17 +1810,15 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
     sprite = key;
     store.set('mys-sprite', key);
     document.querySelectorAll('[data-sprite]').forEach(img => { img.src = `assets/sprites/${key}.png`; });
-    document.querySelectorAll('[data-bg]').forEach(el => { el.style.backgroundImage = `url(assets/sprites/${key}.png)`; });
+    document.querySelectorAll('[data-bg]').forEach(n => { n.style.backgroundImage = `url(assets/sprites/${key}.png)`; });
     spriteName.textContent = (SPRITES.find(s => s[0] === key) || [, key])[1];
-    if (pickerBuilt) {
-      [...spritesBox.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === key)));
-    }
+    if (pickerBuilt) [...spritesBox.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === key)));
   }
-
   function buildPicker() {
     if (pickerBuilt) return;
     SPRITES.forEach(([key, label]) => {
       const b = document.createElement('button');
+      b.type = 'button';
       b.className = 'sprite';
       b.dataset.key = key;
       b.title = label;
@@ -1482,27 +1835,505 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
     pickerBuilt = true;
   }
 
-  /* ---- settings sheet ---- */
+  /* ---- settings sheet (dev only) ---- */
+  let sheetWasOpen = false;
   function openSheet(open) {
+    if (!DEV) return;
+    open = !!open;
     sheet.hidden = !open;
     gear.setAttribute('aria-expanded', String(open));
-    if (open) { buildPicker(); document.querySelector('.sheet-head button').focus(); }
-    else gear.focus();
+    if (open) {
+      sheetWasOpen = true;
+      buildPicker();
+      const first = sheet.querySelector('#sheetClose');
+      if (first) first.focus();
+    } else {
+      if (sheetWasOpen) gear.focus();
+      sheetWasOpen = false;
+    }
   }
-  gear.onclick = () => openSheet(sheet.hidden);
-  document.getElementById('sheetClose').onclick = () => openSheet(false);
+  gear.addEventListener('click', () => openSheet(sheet.hidden));
+  $('sheetClose').addEventListener('click', () => openSheet(false));
   sheet.addEventListener('click', e => { if (e.target === sheet) openSheet(false); });
   modesBox.addEventListener('click', e => {
     const b = e.target.closest('.mode');
     if (b) setMode(b.dataset.mode);
   });
+  if (modesw) modesw.addEventListener('click', e => {
+    const b = e.target.closest('[data-sw]');
+    if (b) setMode(b.dataset.sw);
+  });
+
+  /* ---- release modal ---- */
+  let relTrigger = null;
+  function openRel(trigger) {
+    if (!relModal) return;
+    relTrigger = trigger || null;
+    renderReleaseModalBody();
+    relModal.hidden = false;
+    markSeen();
+    if (relClose) relClose.focus();
+  }
+  function closeRel() {
+    if (!relModal || relModal.hidden) return;
+    relModal.hidden = true;
+    if (relTrigger && document.contains(relTrigger)) relTrigger.focus();
+    relTrigger = null;
+  }
+  if (relModal) {
+    relModal.addEventListener('click', e => { if (e.target === relModal) closeRel(); });
+    if (relClose) relClose.addEventListener('click', closeRel);
+    document.addEventListener('click', e => {
+      const b = e.target.closest && e.target.closest('[data-rel-modal]');
+      if (b) { e.preventDefault(); openRel(b); }
+    });
+  }
   document.addEventListener('click', e => {
-    const gt = e.target.closest('[data-goto]');
+    const gt = e.target.closest && e.target.closest('[data-goto]');
     if (gt) { openSheet(false); go(+gt.dataset.goto); }
   });
 
+  /* ---- markdown (release body) ---- */
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function inlineMd(s) {
+    return s
+      .replace(/\\([~*_`\[\]()#+\-.!])/g, '$1')
+      .replace(/`([^`]+)`/g, (_, a) => '<code>' + a + '</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  }
+  function mdToHtml(md) {
+    const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+    const out = [];
+    let inList = false;
+    const closeList = () => { if (inList) { out.push('</ul>'); inList = false; } };
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line) { closeList(); continue; }
+      if (/^-{3,}$/.test(line)) { closeList(); out.push('<hr>'); continue; }
+      let m = line.match(/^(#{1,6})\s+(.*)$/);
+      if (m) { closeList(); const lv = Math.min(6, m[1].length); out.push(`<h${lv}>${inlineMd(esc(m[2]))}</h${lv}>`); continue; }
+      m = line.match(/^[-*+]\s+(.*)$/);
+      if (m) {
+        if (!inList) { out.push('<ul>'); inList = true; }
+        out.push(`<li>${inlineMd(esc(m[1]))}</li>`);
+        continue;
+      }
+      closeList();
+      out.push(`<p>${inlineMd(esc(line))}</p>`);
+    }
+    closeList();
+    return out.join('');
+  }
+
+  /* ---- releases ---- */
+  const normRelease = x => ({
+    tag: x.tag_name || '', name: x.name || x.tag_name || '', published_at: x.published_at || x.created_at || '',
+    html_url: x.html_url || '', body: x.body || '', prerelease: !!x.prerelease, draft: !!x.draft,
+    assets: (Array.isArray(x.assets) ? x.assets : []).map(a => ({
+      name: a.name || '', size: +a.size || 0, download_count: +a.download_count || 0, url: a.browser_download_url || ''
+    }))
+  });
+
+  function renderRelease() {
+    const rel = state.release;
+    if (!rel) return;
+    const tagText = rel.name || ('v' + String(rel.tag || '').replace(/^v/, ''));
+    const main = (rel.assets || []).find(a => /Ru_P/i.test(a.name)) || (rel.assets || [])[0] || null;
+    const fontswap = (rel.assets || []).find(a => /FontSwap/i.test(a.name)) || null;
+    const size = main ? main.size : 0;
+    const kb = size ? Math.round(size / 1024) : 0;
+    const total = state.releases.reduce((s, r) => s + (r.assets || []).reduce((a, b) => a + (+b.download_count || 0), 0), 0);
+    const dlText = fmt(total) + ' ' + pluralWord(total, ['скачивание', 'скачивания', 'скачиваний']);
+    const releaseUrl = safeUrl(rel.html_url, REPO + '/releases');
+    const allUrl = REPO + '/releases';
+    const downloadUrl = safeUrl(main && main.url, releaseUrl);
+
+    document.querySelectorAll('[data-rel="tag"]').forEach(n => { if (n.textContent !== tagText) n.textContent = tagText; });
+    document.querySelectorAll('[data-rel="date"]').forEach(n => { const t = fmtDate(rel.published_at); if (t && n.textContent !== t) n.textContent = t; });
+    document.querySelectorAll('[data-rel="dl"]').forEach(n => { if (n.textContent !== dlText) n.textContent = dlText; });
+    if (size) {
+      const sTxt = fmt(size) + ' байт', kTxt = fmt(kb) + ' КБ';
+      document.querySelectorAll('[data-rel="size"]').forEach(n => { if (n.textContent !== sTxt) n.textContent = sTxt; });
+      document.querySelectorAll('[data-rel="sizekb"]').forEach(n => { if (n.textContent !== kTxt) n.textContent = kTxt; });
+    }
+    document.querySelectorAll('[data-href="download"]').forEach(a => { a.href = downloadUrl; });
+    document.querySelectorAll('[data-href="release"]').forEach(a => { a.href = releaseUrl; });
+    document.querySelectorAll('[data-href="allreleases"]').forEach(a => { a.href = allUrl; });
+    document.querySelectorAll('[data-href="fontswap"]').forEach(a => {
+      if (fontswap) {
+        a.href = safeUrl(fontswap.url, releaseUrl);
+        a.hidden = false;
+        a.textContent = `Шрифт FontSwap (${fmt(Math.round(fontswap.size / 1024))} КБ, опционально)`;
+      } else {
+        a.hidden = true;
+        a.removeAttribute('href');
+      }
+    });
+
+    // animated KB counter on slide 3
+    let cntChanged = false;
+    document.querySelectorAll('[data-rel-count="kb"]').forEach(n => {
+      if (kb && n.dataset.count !== String(kb)) { n.dataset.count = kb; cntChanged = true; }
+    });
+    if (cntChanged) {
+      const act = slides[cur];
+      if (act && act.classList.contains('act') && act.querySelector('[data-rel-count="kb"]')) runCounts(act);
+    }
+
+    // document title / og:title follow the live release
+    document.title = `MYSTERIA ~Occult Shadows~ — русская локализация (${tagText})`;
+    const og = document.querySelector('meta[property="og:title"]');
+    if (og) og.setAttribute('content', `MYSTERIA ~Occult Shadows~ — русская локализация ${tagText}`);
+  }
+
+  function renderReleaseModalBody() {
+    if (!relMd) return;
+    const rel = state.release;
+    const body = rel && rel.body ? rel.body : '';
+    relMd.innerHTML = body ? mdToHtml(body) : '<p>Описание релиза пока не заполнено — подробности на странице релиза.</p>';
+  }
+
+  /* ---- NEW release badge ---- */
+  function updateNewBadge() {
+    const rel = state.release; if (!rel || !rel.tag) return;
+    const seen = store.get('mys-seen-release', '');
+    if (!seen) store.set('mys-seen-release', rel.tag);
+    const isNew = !!seen && seen !== rel.tag;
+    document.querySelectorAll('[data-new]').forEach(n => { n.hidden = !isNew; });
+  }
+  function markSeen() {
+    const rel = state.release; if (!rel || !rel.tag) return;
+    store.set('mys-seen-release', rel.tag);
+    document.querySelectorAll('[data-new]').forEach(n => { n.hidden = true; });
+  }
+
+  /* ---- history: commits + diff ---- */
+  const normCommit = x => {
+    const sha = String(x.sha || ''), cm = x.commit || {}, msg = String(cm.message || '');
+    const lines = msg.replace(/\r\n/g, '\n').split('\n');
+    return {
+      sha, short: sha.slice(0, 7),
+      date: (cm.committer && cm.committer.date) || (cm.author && cm.author.date) || '',
+      title: (lines[0] || '').trim(), desc: lines.slice(1).join('\n').trim(),
+      url: safeUrl(x.html_url, REPO + '/commit/' + sha)
+    };
+  };
+
+  function renderUpdateLine() {
+    const rc = state.repoCommit;
+    if (rc) {
+      const d = document.querySelector('[data-upd="repo"]');
+      if (d) { const t = fmtDateTime(rc.date); if (t && d.textContent !== t) d.textContent = t; if (rc.message) d.title = String(rc.message).split('\n')[0]; }
+      const l = document.querySelector('[data-upd="repo-link"]');
+      if (l) { l.textContent = rc.short || String(rc.sha || '').slice(0, 7); l.href = safeUrl(rc.url, REPO + '/commits/main'); }
+    }
+    const tc = state.textCommits[0];
+    if (tc) {
+      const d = document.querySelector('[data-upd="text"]');
+      if (d) { const t = fmtDateTime(tc.date); if (t && d.textContent !== t) d.textContent = t; if (tc.title) d.title = tc.title; }
+      const l = document.querySelector('[data-upd="text-link"]');
+      if (l) { l.textContent = tc.short; l.href = safeUrl(tc.url, REPO + '/commits/main/texts/ru_texts.json'); }
+    }
+  }
+
+  function renderHistory() {
+    const list = state.textCommits;
+    if (!commitList || !list || !list.length) return;
+    const key = list.map(c => c.sha).join(',');
+    const last = list[0];
+    if (histDate) histDate.textContent = fmtDateTime(last.date);
+    if (histSha) { histSha.textContent = last.short; histSha.href = safeUrl(last.url, REPO + '/commits/main/texts/ru_texts.json'); }
+    if (histTitle) histTitle.textContent = '«' + (last.title || 'без названия') + '»';
+    if (state.shownCommits === key) return;
+    state.shownCommits = key;
+    commitList.textContent = '';
+    list.forEach(c => commitList.append(buildCommitCard(c)));
+  }
+
+  function buildCommitCard(c) {
+    const art = el('article', 'ccard');
+    art.dataset.sha = c.sha;
+    const head = el('div', 'chead');
+    const time = el('time');
+    time.dateTime = c.date;
+    time.textContent = fmtDateTime(c.date);
+    const sha = el('a', 'csha');
+    sha.href = safeUrl(c.url, REPO + '/commit/' + c.sha);
+    sha.target = '_blank'; sha.rel = 'noopener';
+    sha.textContent = c.short;
+    const btn = el('button', 'mini cdiff');
+    btn.type = 'button';
+    btn.textContent = 'Показать изменения';
+    btn.setAttribute('aria-expanded', 'false');
+    const boxId = 'diff-' + c.sha.slice(0, 7);
+    btn.setAttribute('aria-controls', boxId);
+    btn.addEventListener('click', () => toggleDiff(c, btn, box));
+    head.append(time, sha, btn);
+    const title = el('div', 'ctitle');
+    title.textContent = c.title || c.short;
+    art.append(head, title);
+    if (c.desc) { const d = el('div', 'cdesc'); d.textContent = c.desc; art.append(d); }
+    const box = el('div', 'diffbox');
+    box.id = boxId;
+    box.hidden = true;
+    art.append(box);
+    return art;
+  }
+
+  async function getCommitDetail(sha) {
+    const cached = cacheGet('commit:' + sha, TTL);
+    if (cached) return cached;
+    const r = await req(API + '/commits/' + sha, 'application/vnd.github+json');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    const files = Array.isArray(j.files) ? j.files : [];
+    let f = files.find(x => x && x.filename === 'texts/ru_texts.json');
+    if (!f) f = files.find(x => x && /ru_texts\.json$/i.test(x.filename || '')) || files[0] || {};
+    const out = {
+      status: f.status || '', additions: +f.additions || 0, deletions: +f.deletions || 0,
+      patch: f.patch || '', filename: f.filename || 'texts/ru_texts.json', previous_filename: f.previous_filename || ''
+    };
+    cacheSet('commit:' + sha, out);
+    return out;
+  }
+
+  async function toggleDiff(c, btn, box) {
+    if (!box.hidden) {
+      box.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = 'Показать изменения';
+      return;
+    }
+    box.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    btn.textContent = 'Скрыть изменения';
+    if (box.dataset.loaded) return;
+    if (box.dataset.loading) return;
+    box.dataset.loading = '1';
+    box.textContent = '';
+    box.append(Object.assign(el('div', 'dmsg'), { textContent: 'Загрузка изменений…' }));
+    try {
+      const detail = await getCommitDetail(c.sha);
+      renderDiff(box, detail, false);
+      box.dataset.loaded = '1';
+    } catch (err) {
+      const fb = state.patches && state.patches[c.sha];
+      if (fb) { renderDiff(box, fb, true); box.dataset.loaded = '1'; }
+      else {
+        box.textContent = '';
+        box.append(Object.assign(el('div', 'dmsg err'), { textContent: 'Не удалось загрузить изменения: GitHub API недоступен или превышен лимит запросов. Попробуйте позже.' }));
+      }
+    } finally {
+      delete box.dataset.loading;
+    }
+  }
+
+  const STATUS_RU = { modified: 'Изменён', added: 'Добавлен', removed: 'Удалён', renamed: 'Переименован', copied: 'Скопирован', changed: 'Изменён' };
+  function renderDiff(box, d, fromSnapshot) {
+    box.textContent = '';
+    const head = el('div', 'dhead2');
+    const st = el('span', 'dstatus');
+    st.textContent = (STATUS_RU[d.status] || d.status || 'Изменения') + (fromSnapshot ? ' · встроенный снимок' : '');
+    const ds = el('span', 'dstat');
+    ds.textContent = (d.additions || d.deletions) ? `+${d.additions || 0} / −${d.deletions || 0} строк` : '';
+    head.append(st, ds);
+    box.append(head);
+    const patch = String(d.patch || '').replace(/\r\n/g, '\n');
+    if (d.status === 'renamed' && !patch.trim()) {
+      const from = d.previous_filename || 'ru_texts.json', to = d.filename || 'texts/ru_texts.json';
+      box.append(Object.assign(el('div', 'dmsg'), { textContent: `Файл переименован: ${from} → ${to}. Текст не менялся.` }));
+      return;
+    }
+    if (!patch.trim()) {
+      box.append(Object.assign(el('div', 'dmsg'), { textContent: 'GitHub не вернул текстовый diff для этого коммита (файл слишком большой или изменения не текстовые).' }));
+      return;
+    }
+    for (const raw of patch.split('\n')) {
+      if (raw.startsWith('@@')) {
+        box.append(Object.assign(el('div', 'dline hunk'), { textContent: raw }));
+        continue;
+      }
+      if (raw.startsWith('\\')) {
+        box.append(Object.assign(el('div', 'dline meta'), { textContent: raw }));
+        continue;
+      }
+      let kind = 'ctx', body = raw;
+      if (raw[0] === '+') { kind = 'add'; body = raw.slice(1); }
+      else if (raw[0] === '-') { kind = 'del'; body = raw.slice(1); }
+      else if (raw[0] === ' ') { body = raw.slice(1); }
+      else if (!raw.trim()) { continue; }
+      else { box.append(Object.assign(el('div', 'dline meta'), { textContent: raw })); continue; }
+      body = body.trim();
+      if (!body && kind === 'ctx') { continue; }
+      const m = body.match(/^"([^"]+)"\s*:/);
+      const row = el('div', 'dline ' + kind);
+      const mk = el('span', 'dmark'); mk.textContent = kind === 'add' ? '+' : kind === 'del' ? '−' : ' ';
+      const key = el('span', 'dkey'); key.textContent = m ? '#' + m[1] : '…';
+      const code = el('code'); code.textContent = body;
+      row.append(mk, key, code);
+      box.append(row);
+    }
+  }
+
+  /* ---- stats + cards from texts JSON ---- */
+  function calcStats(t) {
+    const keys = Object.keys(t);
+    let empty = 0, words = 0, chars = 0, long400 = 0;
+    for (const k of keys) {
+      const v = String(t[k] == null ? '' : t[k]);
+      if (!v.trim()) empty++;
+      words += v.split(/\s+/).filter(Boolean).length;
+      chars += v.length;
+      if (v.length > 400) long400++;
+    }
+    return { keys: keys.length, empty, words, chars, long400 };
+  }
+
+  function updateStats() {
+    const st = state.stats;
+    const vals = {
+      'ru.keys': st.ru.keys, 'ru.empty': st.ru.empty, 'ru.words': st.ru.words, 'ru.chars': st.ru.chars, 'ru.long400': st.ru.long400,
+      'en.keys': st.en.keys, 'en.words': st.en.words, 'en.chars': st.en.chars,
+      'zh.keys': st.zh.keys, 'zh.words': st.zh.words, 'zh.chars': st.zh.chars,
+      'zh.missing': fmtRanges(state.zhMissing) || 'нет', 'same': state.same
+    };
+    document.querySelectorAll('[data-stat]').forEach(n => {
+      const v = vals[n.dataset.stat];
+      if (v === undefined) return;
+      const s = typeof v === 'number' ? fmt(v) : String(v);
+      if (n.textContent !== s) n.textContent = s;
+    });
+    let cntChanged = false;
+    document.querySelectorAll('[data-count][data-stat-num]').forEach(n => {
+      const v = vals[n.dataset.statNum];
+      if (typeof v !== 'number') return;
+      if (n.dataset.count !== String(v)) { n.dataset.count = v; cntChanged = true; }
+    });
+    const ruKeys = Math.max(1, st.ru.keys);
+    document.querySelectorAll('[data-bar]').forEach(row => {
+      const s = st[row.dataset.bar];
+      if (!s) return;
+      const lf = row.querySelector('.lf');
+      if (lf) lf.style.setProperty('--w', Math.min(100, s.keys / ruKeys * 100).toFixed(1) + '%');
+    });
+    pieTotal = fmt(st.ru.keys);
+    if (pie && !pie.classList.contains('hot')) pcNum.textContent = pieTotal;
+    if (cntChanged) {
+      const act = slides[cur];
+      if (act && act.classList.contains('act')) runCounts(act);
+    }
+  }
+
+  function updateCards() {
+    document.querySelectorAll('[data-card][data-lang]').forEach(n => {
+      const id = n.dataset.card, lang = n.dataset.lang, map = CARD_KEYS[id], src = texts[lang];
+      if (!map || !src || map[lang] == null) return;
+      const v = src[String(map[lang])];
+      if (typeof v === 'string' && v.trim()) n.textContent = v.trim();
+    });
+  }
+
+  function applyTexts() {
+    for (const l of LANGS) if (texts[l]) state.stats[l] = calcStats(texts[l]);
+    if (texts.ru && texts.zh) {
+      const zhK = new Set(Object.keys(texts.zh));
+      state.zhMissing = Object.keys(texts.ru).filter(k => /^\d+$/.test(k) && !zhK.has(k)).map(Number).sort((a, b) => a - b);
+    }
+    if (texts.ru && texts.en) {
+      state.same = Object.keys(texts.ru).filter(k => Object.prototype.hasOwnProperty.call(texts.en, k) && texts.en[k] === texts.ru[k]).length;
+    }
+    updateStats();
+    updateCards();
+  }
+
+  async function loadTexts() {
+    const res = await Promise.allSettled(LANGS.map(async l => {
+      const raw = await getJSON(RAW + l + '_texts.json', 'texts:' + l, TTL, null);
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('bad json');
+      return [l, raw];
+    }));
+    let any = false;
+    for (const r of res) if (r.status === 'fulfilled') { texts[r.value[0]] = r.value[1]; any = true; }
+    if (any) applyTexts();
+  }
+
+  async function getJSON(url, key, ttl, accept) {
+    if (key) { const c = cacheGet(key, ttl); if (c) return c; }
+    const r = await req(url, accept);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (key) cacheSet(key, j);
+    return j;
+  }
+
+  async function fetchReleases() {
+    let raw = cacheGet('releases', TTL);
+    if (raw) {
+      // cached entries are already normalized
+    } else {
+      const c = await getJSON(API + '/releases?per_page=100', null, TTL, 'application/vnd.github+json');
+      if (!Array.isArray(c)) throw new Error('bad releases');
+      raw = c.map(normRelease);
+      cacheSet('releases', raw);
+    }
+    if (!Array.isArray(raw)) throw new Error('bad releases');
+    const rels = raw.filter(r => r && !r.draft && r.published_at).sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
+    if (!rels.length) return;
+    state.releases = rels;
+    state.release = rels[0];
+    renderRelease();
+    renderReleaseModalBody();
+    updateNewBadge();
+  }
+
+  async function fetchRepoCommit() {
+    let rc = cacheGet('repo-commit', TTL);
+    if (!rc) {
+      const c = await getJSON(API + '/commits?per_page=1', null, TTL, 'application/vnd.github+json');
+      if (!Array.isArray(c) || !c[0]) throw new Error('bad commit');
+      rc = normCommit(c[0]);
+      cacheSet('repo-commit', rc);
+    }
+    if (!rc || !rc.sha) throw new Error('bad commit');
+    state.repoCommit = rc;
+    renderUpdateLine();
+  }
+
+  async function fetchCommits() {
+    let raw = cacheGet('commits', TTL);
+    if (!raw) {
+      const all = [];
+      let url = API + '/commits?path=texts%2Fru_texts.json&per_page=100&page=1';
+      for (let page = 0; url && page < 5; page++) {
+        const r = await req(url, 'application/vnd.github+json');
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const arr = await r.json();
+        if (!Array.isArray(arr)) throw new Error('bad commits');
+        all.push(...arr);
+        const link = r.headers.get('Link') || '';
+        const m = link.match(/<([^>]+)>;\s*rel="next"/);
+        url = arr.length >= 100 && m ? m[1] : null;
+      }
+      if (!all.length) throw new Error('no commits');
+      raw = all.map(normCommit);
+      cacheSet('commits', raw);
+    }
+    if (!Array.isArray(raw) || !raw.length) return;
+    const norm = raw.map(c => c.sha && c.short ? c : normCommit(c));
+    state.textCommits = norm;
+    renderHistory();
+    renderUpdateLine();
+    markFetched('hist', 'GitHub API · обновлено ' + timeNow());
+  }
+
+  function markFetched(kind, text) {
+    document.querySelectorAll(`[data-fetched="${kind}"]`).forEach(n => { if (n.textContent !== text) n.textContent = text; });
+  }
+
   /* ---- wiring ---- */
-  sbItems.forEach((b, i) => b.onclick = () => go(i));
+  sbItems.forEach((b, i) => { b.onclick = () => go(i); });
   prev.onclick = () => go(cur - 1);
   next.onclick = () => go(cur + 1);
   stage.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
@@ -1510,24 +2341,47 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
   if (document.fonts) document.fonts.ready.then(fit);
 
   window.addEventListener('keydown', e => {
+    if (relModal && !relModal.hidden) { if (e.key === 'Escape') { e.preventDefault(); closeRel(); } return; }
     if (!sheet.hidden) { if (e.key === 'Escape') openSheet(false); return; }
+    const tgt = e.target;
+    if (tgt && tgt.closest && tgt.closest('input,textarea,select,[contenteditable]')) return;
+    const sc = tgt && tgt.closest ? tgt.closest('.commitlist,.diffbox') : null;
+    if (sc && /^(ArrowDown|ArrowUp|PageDown|PageUp)$/.test(e.key)) return;
     const step = (mode === 'pages' || mode === 'tabs')
       ? (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0
       : 0;
     if (step) { e.preventDefault(); go(cur + step); }
-    if (e.key === 'Home') { e.preventDefault(); go(0); }
-    if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+    if (e.key === 'Home' || e.key === 'End') {
+      const scrollable = sc && sc.scrollHeight > sc.clientHeight + 1;
+      if (!(scrollable && e.key === 'Home' && sc.scrollTop > 0) && !(scrollable && e.key === 'End' && sc.scrollTop + sc.clientHeight < sc.scrollHeight - 1)) {
+        e.preventDefault(); go(e.key === 'Home' ? 0 : slides.length - 1);
+      }
+    }
     if (e.key === 'Escape') openSheet(false);
   });
 
-  /* ---- boot ---- */
+  /* ---- boot: static snapshot first, then live data ---- */
   const q = new URLSearchParams(location.search);
   const hash = parseInt(location.hash.slice(1), 10);
   cur = hash >= 1 && hash <= slides.length ? hash - 1 : 0;
-  const wanted = q.get('sprite') || store.get('mys-sprite', 'lisa');
-  setSprite(SPRITES.some(s => s[0] === wanted) ? wanted : 'lisa');
+  const wanted = q.get('sprite') || store.get('mys-sprite', 'ella');
+  setSprite(SPRITES.some(s => s[0] === wanted) ? wanted : 'ella');
   setMode(q.get('mode') || store.get('mys-mode', 'pages'));
-  if (q.has('settings')) openSheet(true);
+  if (DEV && q.has('settings')) openSheet(true);
+
+  // synchronous snapshot render (instant, works offline)
+  renderRelease();
+  renderReleaseModalBody();
+  renderHistory();
+  renderUpdateLine();
+  updateNewBadge();
+  if (histTitle && state.textCommits[0]) histTitle.textContent = '«' + state.textCommits[0].title + '»';
+
+  // live refresh (cache 12 min, silent fallback to the snapshot)
+  fetchReleases().catch(() => {});
+  fetchRepoCommit().catch(() => {});
+  fetchCommits().catch(() => { markFetched('hist', 'GitHub API недоступен — встроенный снимок'); });
+  loadTexts().catch(() => {});
 })();
 </script>
 </body>
