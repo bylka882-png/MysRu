@@ -625,6 +625,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
   .arrow{display:none!important}
   .sprites{grid-template-columns:repeat(4,1fr)}
 }
+.canvas.measuring *{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -993,19 +994,15 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
       if (ar < .93) c.style.setProperty('--pu', Math.min(1.32, .72 / ar).toFixed(4) + '*var(--u)');
       else c.style.removeProperty('--pu');
       // flat type scale: keep body text near 11px physical inside short, wide windows,
-      // then shrink until no card content or footer gets clipped (very short heights)
+      // then shrink until nothing clips (very short heights); animations are frozen while measuring
       if (flat) {
-        const inn = c.querySelector('.in');
-        const clips = el => {
-          const cs = getComputedStyle(el), pb = parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth);
-          return [...el.children].some(k => getComputedStyle(k).display !== 'none' && k.offsetTop + k.offsetHeight > el.clientHeight - pb + 1);
-        };
+        c.classList.add('measuring');
+        const clip = () => [...c.querySelectorAll('.card,.release,.strip')].some(el =>
+          getComputedStyle(el).display !== 'none' && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1));
         let f = Math.min(2.1, Math.max(1.35, 11 / (h * 16 / 900)));
-        for (let i = 0; i < 30; i++) {
-          c.style.setProperty('--f', f.toFixed(3));
-          if (!clips(inn) && ![...inn.querySelectorAll('.card,.release')].some(clips)) break;
-          f = Math.max(.75, f - .05);
-        }
+        c.style.setProperty('--f', f.toFixed(3));
+        while (f > .75 && clip()) { f = Math.max(.75, f - .05); c.style.setProperty('--f', f.toFixed(3)); }
+        c.classList.remove('measuring');
       } else c.style.removeProperty('--f');
       const psvg = c.querySelector('.piecard svg');
       if (psvg) psvg.setAttribute('viewBox', c.dataset.ar === 'portrait' ? '340 120 320 320' : '0 0 1000 560');
