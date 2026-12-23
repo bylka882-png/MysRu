@@ -521,7 +521,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .canvas[data-ar="flat"] .in:has(> .grid4){display:grid;row-gap:calc(1*var(--u));padding-top:calc(2.2*var(--u));padding-bottom:calc(4.6*var(--u))}
 .canvas[data-ar="flat"] .in > .top{grid-column:1/-1;grid-row:1}
 .canvas[data-ar="flat"] .in > .head{grid-column:1/-1;grid-row:2}
-.canvas[data-ar="flat"] .in > .foot{grid-column:1/-1;align-self:end;margin-top:0}
+.canvas[data-ar="flat"] .in > .foot{grid-column:1/-1;margin-top:0}
 
 /* slide 2: pie + bars below the title */
 .canvas[data-ar="flat"] .in:has(> .cols){grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto}
@@ -554,6 +554,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .canvas[data-ar="flat"] .stat .note{font-size:calc(.86*var(--fu));line-height:1.32;margin-top:calc(.3*var(--u))}
 .canvas[data-ar="flat"] .bullets p{font-size:calc(1*var(--fu));line-height:1.38;padding-left:calc(1.4*var(--fu))}
 .canvas[data-ar="flat"] .bullets p::before{left:calc(.05*var(--u));top:calc(.42*var(--fu));border-width:calc(.3*var(--fu));border-left-width:calc(.5*var(--fu));border-right-width:0}
+.canvas[data-ar="flat"] .strip{flex-wrap:wrap;row-gap:calc(.5*var(--u))}
 .canvas[data-ar="flat"] .strip .fn{font-size:calc(.95*var(--fu))}
 .canvas[data-ar="flat"] .strip .fs{font-size:calc(.88*var(--fu))}
 
@@ -991,9 +992,21 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
       // portrait type scale: largest that keeps slide 4 (tallest) above the footer
       if (ar < .93) c.style.setProperty('--pu', Math.min(1.32, .72 / ar).toFixed(4) + '*var(--u)');
       else c.style.removeProperty('--pu');
-      // flat type scale: keep body text near 11px physical inside short, wide windows
-      if (flat) c.style.setProperty('--f', Math.min(2.1, Math.max(1.35, 11 / (h * 16 / 900))).toFixed(3));
-      else c.style.removeProperty('--f');
+      // flat type scale: keep body text near 11px physical inside short, wide windows,
+      // then shrink until no card content or footer gets clipped (very short heights)
+      if (flat) {
+        const inn = c.querySelector('.in');
+        const clips = el => {
+          const cs = getComputedStyle(el), pb = parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth);
+          return [...el.children].some(k => getComputedStyle(k).display !== 'none' && k.offsetTop + k.offsetHeight > el.clientHeight - pb + 1);
+        };
+        let f = Math.min(2.1, Math.max(1.35, 11 / (h * 16 / 900)));
+        for (let i = 0; i < 30; i++) {
+          c.style.setProperty('--f', f.toFixed(3));
+          if (!clips(inn) && ![...inn.querySelectorAll('.card,.release')].some(clips)) break;
+          f = Math.max(.75, f - .05);
+        }
+      } else c.style.removeProperty('--f');
       const psvg = c.querySelector('.piecard svg');
       if (psvg) psvg.setAttribute('viewBox', c.dataset.ar === 'portrait' ? '340 120 320 320' : '0 0 1000 560');
     });
