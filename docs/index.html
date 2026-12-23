@@ -626,6 +626,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
   .sprites{grid-template-columns:repeat(4,1fr)}
 }
 .canvas.measuring *{animation:none!important;transition:none!important}
+.canvas.measuring .hero{justify-content:flex-start}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -997,7 +998,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
       // then shrink until nothing clips (very short heights); animations are frozen while measuring
       if (flat) {
         c.classList.add('measuring');
-        const clip = () => [...c.querySelectorAll('.card,.release,.strip')].some(el =>
+        const clip = () => [...c.querySelectorAll('.card,.release,.strip,.hero')].some(el =>
           getComputedStyle(el).display !== 'none' && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1));
         let f = Math.min(2.1, Math.max(1.35, 11 / (h * 16 / 900)));
         c.style.setProperty('--f', f.toFixed(3));
