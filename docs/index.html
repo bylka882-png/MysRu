@@ -613,6 +613,13 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .canvas[data-ar="flat"].six .six-lead{font-size:calc(1.03*var(--fu));line-height:1.42}
 .canvas[data-ar="flat"].six .btn{margin-top:calc(.85*var(--u));padding:calc(.7*var(--fu)) calc(1.35*var(--fu));font-size:calc(.9*var(--fu))}
 
+@media (max-height:520px) and (min-width:721px){
+  body[data-mode="tabs"] .sidebar{padding:12px}
+  body[data-mode="tabs"] .sb-sub,body[data-mode="tabs"] .sb-foot{display:none}
+  body[data-mode="tabs"] .sb-nav{margin-top:10px;gap:2px}
+  body[data-mode="tabs"] .sb-item{padding:7px 10px}
+}
+
 @media (max-width:720px){
   body[data-mode="tabs"]{--sb:0px}
   body[data-mode="tabs"] .sidebar{inset:auto 0 0 0;width:auto;height:auto;flex-direction:row;padding:8px;border-right:0;
@@ -1150,6 +1157,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
     if (mode === 'pages') slides[cur].scrollIntoView({ behavior: b, inline: 'center', block: 'nearest' });
     else if (mode === 'scroll') slides[cur].scrollIntoView({ behavior: b, block: 'start' });
     paint();
+    if (mode === 'tabs') fit();
   }
   function paint() {
     dots.forEach((d, i) => d.setAttribute('aria-current', String(i === cur)));
