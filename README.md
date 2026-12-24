@@ -27,7 +27,7 @@
 4. Скопируйте оригинальный файл `Mystria-WindowsNoEditor.sig` из `Paks\` в `~mods` и переименуйте его в **`Mystria-WindowsNoEditor_Ru_P.sig`**.
 5. Запустите игру и выберите русский язык в настройках.
 
-Опциональный мод на замену шрифта (`Mystria-WindowsNoEditor_FontSwap_P.pak` + `Mystria-WindowsNoEditor_FontSwap_P.sig`) устанавливается в ту же папку `~mods` тем же способом.
+Опциональный мод на замену шрифта ([`Mystria-WindowsNoEditor_FontSwap_P.pak` + `Mystria-WindowsNoEditor_FontSwap_P.sig`](https://github.com/bylka882-png/MysRu/releases/tag/Fonts)) устанавливается в ту же папку `~mods` тем же способом.
 
 ## Что внутри
 
