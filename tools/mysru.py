@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -14,6 +15,7 @@ CONFIG_FILE = TOOLS_DIR / "config.json"
 sys.path.insert(0, str(TOOLS_DIR))
 from chg import apply_json_patch
 from core.font import build_font_pak
+from core.gh_release import publish_github_release
 from core.hsi import generate_history_html
 from core.locres import json_to_locres, locres_to_json
 from core.pak import (
@@ -30,7 +32,7 @@ def get_next_version() -> str:
     versions = []
     for d in RU_RELEASES_DIR.iterdir():
         if d.is_dir():
-            m = re.match(r"^v(\d+)\.(\d+)\.(\d+)$", d.name)
+            m = re.match(r"^v?(\d+)\.(\d+)\.(\d+)$", d.name)
             if m:
                 versions.append(tuple(map(int, m.groups())))
     if not versions:
@@ -47,9 +49,19 @@ def ask_yes_no(prompt: str, default: bool = True) -> bool:
     return ans in ("y", "yes", "д", "да")
 
 
-def git_commit_ru_texts() -> None:
+def get_last_commit_subject() -> str:
+    res = subprocess.run(
+        ["git", "-C", str(ROOT_DIR), "log", "-1", "--pretty=%s", "--", "texts/ru_texts.json"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    return res.stdout.strip() if res.returncode == 0 else ""
+
+
+def git_commit_and_push_ru_texts() -> tuple[bool, str]:
     if not (ROOT_DIR / ".git").exists():
-        return
+        return False, ""
 
     status = subprocess.run(
         ["git", "-C", str(ROOT_DIR), "status", "--porcelain", "texts/ru_texts.json"],
@@ -59,15 +71,15 @@ def git_commit_ru_texts() -> None:
     )
     if not status.stdout.strip():
         print("В texts/ru_texts.json нет незакоммиченных изменений.")
-        return
+        return True, get_last_commit_subject()
 
     if not ask_yes_no("Закоммитить и отправить (push) изменения в texts/ru_texts.json?", default=True):
-        return
+        return False, ""
 
     msg = input("Введите название коммита: ").strip()
     if not msg:
         print("Название коммита не введено — коммит отменён.")
-        return
+        return False, ""
 
     subprocess.run(["git", "-C", str(ROOT_DIR), "add", "--", "texts/ru_texts.json"], check=True)
     res = subprocess.run(
@@ -78,7 +90,7 @@ def git_commit_ru_texts() -> None:
     )
     if res.returncode != 0:
         print(f"[ОШИБКА GIT COMMIT] {res.stderr.strip() or res.stdout.strip()}")
-        return
+        return False, ""
 
     print(f"Коммит создан: {msg}")
     print("Отправка на GitHub (git push)...")
@@ -90,14 +102,15 @@ def git_commit_ru_texts() -> None:
     )
     if push_res.returncode == 0:
         print("Изменения успешно отправлены на GitHub!")
-    else:
-        print(f"[ОШИБКА GIT PUSH] {push_res.stderr.strip() or push_res.stdout.strip()}")
+        return True, msg
+
+    print(f"[ОШИБКА GIT PUSH] {push_res.stderr.strip() or push_res.stdout.strip()}")
+    return False, msg
 
 
 def cmd_release() -> None:
     repak = ensure_repak(TOOLS_DIR)
     game_dir = get_game_dir(CONFIG_FILE)
-    base_locres = ensure_base_locres(TOOLS_DIR, repak, game_dir)
 
     next_ver = get_next_version()
     print("=" * 60)
@@ -105,29 +118,78 @@ def cmd_release() -> None:
     print("=" * 60)
 
     ver_in = input(f"Версия релиза (Enter = {next_ver}): ").strip() or next_ver
-    ver_in = ver_in.lstrip("vV")
-    out_dir = RU_RELEASES_DIR / f"v{ver_in}"
+    ver_clean = ver_in.lstrip("vV")
+    out_dir = RU_RELEASES_DIR / f"v{ver_clean}"
 
-    # Опциональное применение JSON-правок через chg.py перед сборкой
-    patch_in = input("JSON-файл с правками для chg.py (Enter = пропустить): ").strip().strip('"').strip("'")
-    if patch_in:
-        apply_json_patch(Path(patch_in).resolve(), MAIN_JSON)
+    custom_raw = input(
+        "Свой готовый .locres или .json (Enter = использовать texts/ru_texts.json): "
+    ).strip().strip('"').strip("'")
 
-    print(f"\n[1/2] Сборка Game.locres -> {out_dir}...")
-    locres_out = json_to_locres(base_locres, MAIN_JSON, out_dir / "Game.locres")
+    used_custom_file = False
+    if custom_raw:
+        custom_path = Path(custom_raw).resolve()
+        if not custom_path.is_file():
+            raise FileNotFoundError(f"Указанный файл не найден: {custom_path}")
+
+        out_dir.mkdir(parents=True, exist_ok=True)
+        locres_out = out_dir / "Game.locres"
+
+        if custom_path.suffix.lower() == ".json":
+            base_locres = ensure_base_locres(TOOLS_DIR, repak, game_dir)
+            print(f"\n[1/2] Конвертация {custom_path.name} -> {locres_out}...")
+            json_to_locres(base_locres, custom_path, locres_out)
+        elif custom_path.suffix.lower() == ".locres":
+            if custom_path != locres_out.resolve():
+                shutil.copy2(custom_path, locres_out)
+            print(f"\n[1/2] Использован готовый {custom_path.name} -> {out_dir}")
+        else:
+            raise ValueError(f"Неподдерживаемый формат файла: {custom_path.suffix} (нужен .locres или .json)")
+
+        used_custom_file = True
+    else:
+        base_locres = ensure_base_locres(TOOLS_DIR, repak, game_dir)
+        patch_in = input("JSON-файл с правками для chg.py (Enter = пропустить): ").strip().strip('"').strip("'")
+        if patch_in:
+            apply_json_patch(Path(patch_in).resolve(), MAIN_JSON)
+
+        print(f"\n[1/2] Сборка Game.locres -> {out_dir}...")
+        locres_out = json_to_locres(base_locres, MAIN_JSON, out_dir / "Game.locres")
 
     print(f"\n[2/2] Упаковка .pak и .sig -> {out_dir}...")
     pak_out, sig_out = pack_translation(repak, game_dir, locres_out, out_dir)
 
     print("\n" + "=" * 60)
-    print(f"  Релиз v{ver_in} готов: {out_dir}")
+    print(f"  Релиз {ver_clean} готов: {out_dir}")
     print("=" * 60)
 
     if ask_yes_no("Скопировать .pak и .sig в папку ~mods игры?", default=True):
         install_to_mods(game_dir, pak_out, sig_out)
 
     print()
-    git_commit_ru_texts()
+    if used_custom_file:
+        if ask_yes_no("Опубликовать этот релиз на GitHub?", default=True):
+            msg = input("Краткое описание релиза (Enter = пропустить): ").strip()
+            publish_github_release(
+                root_dir=ROOT_DIR,
+                config_path=CONFIG_FILE,
+                version=ver_clean,
+                commit_msg=msg,
+                current_json_path=MAIN_JSON,
+                pak_path=pak_out,
+                locres_path=locres_out,
+            )
+    else:
+        pushed, commit_msg = git_commit_and_push_ru_texts()
+        if pushed:
+            publish_github_release(
+                root_dir=ROOT_DIR,
+                config_path=CONFIG_FILE,
+                version=ver_clean,
+                commit_msg=commit_msg,
+                current_json_path=MAIN_JSON,
+                pak_path=pak_out,
+                locres_path=locres_out,
+            )
 
 
 def cmd_font() -> None:
@@ -200,7 +262,7 @@ def main() -> None:
         print("\n" + "=" * 46)
         print("  MysRu Toolkit")
         print("=" * 46)
-        print("  1) Собрать релиз (vX.Y.Z + ~mods + git commit)")
+        print("  1) Собрать релиз (сборка + ~mods + GitHub)")
         print("  2) Применить JSON-правки к ru_texts.json (chg.py)")
         print("  3) Собрать .pak со шрифтом (FontSwap)")
         print("  4) Конвертировать .locres -> .json")
