@@ -4,7 +4,7 @@
   <p>
     <a href="https://github.com/bylka882-png/MysRu/releases"><img alt="Release" src="https://img.shields.io/github/v/release/bylka882-png/MysRu?label=Release&color=9d7cd8" /></a>
     <a href="https://bylka882-png.github.io/MysRu/"><img alt="Demo" src="https://img.shields.io/badge/Demo-GitHub%20Pages-7aa2f7" /></a>
-    <a href="LICENSE.md"><img alt="Code License" src="https://img.shields.io/badge/Code-MIT-73daca" /></a>
+    <a href="LICENSE.md"><img alt="Code License" src="https://img.shields.io/badge/Code-MIT-2ac3de" /></a>
     <a href="texts/LICENSE.md"><img alt="Text License" src="https://img.shields.io/badge/Text-CC%20BY--NC--SA%204.0-bb9af7" /></a>
     <img alt="Engine" src="https://img.shields.io/badge/Engine-UE%204.23-414868" />
   </p>
