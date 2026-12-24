@@ -2,11 +2,11 @@
   <h1>MysRu — Русификатор для Mysteria ~Occult Shadows~</h1>
   <p><b>Фанатский перевод игры на русский язык (2 231 строка) и набор Python-утилит для работы с локализацией и шрифтами Unreal Engine 4.</b></p>
   <p>
-    <a href="https://github.com/bylka882-png/MysRu/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/bylka882-png/MysRu?label=%D0%A0%D0%B5%D0%BB%D0%B8%D0%B7&color=brightgreen" /></a>
-    <a href="https://bylka882-png.github.io/MysRu/"><img alt="GitHub Pages" src="https://img.shields.io/badge/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F-GitHub%20Pages-blue" /></a>
-    <a href="LICENSE.md"><img alt="MIT License" src="https://img.shields.io/badge/%D0%9A%D0%BE%D0%B4-MIT-yellow" /></a>
-    <a href="texts/LICENSE.md"><img alt="CC BY-NC-SA 4.0" src="https://img.shields.io/badge/%D0%A2%D0%B5%D0%BA%D1%81%D1%82-CC%20BY--NC--SA%204.0-lightgrey" /></a>
-    <img alt="Unreal Engine 4" src="https://img.shields.io/badge/Engine-Unreal%20Engine%204.23-313131" />
+    <a href="https://github.com/bylka882-png/MysRu/releases"><img alt="Release" src="https://img.shields.io/github/v/release/bylka882-png/MysRu?label=Release&color=9d7cd8" /></a>
+    <a href="https://bylka882-png.github.io/MysRu/"><img alt="Demo" src="https://img.shields.io/badge/Demo-GitHub%20Pages-7aa2f7" /></a>
+    <a href="LICENSE.md"><img alt="Code License" src="https://img.shields.io/badge/Code-MIT-73daca" /></a>
+    <a href="texts/LICENSE.md"><img alt="Text License" src="https://img.shields.io/badge/Text-CC%20BY--NC--SA%204.0-bb9af7" /></a>
+    <img alt="Engine" src="https://img.shields.io/badge/Engine-UE%204.23-414868" />
   </p>
 </div>
 
