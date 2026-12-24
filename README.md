@@ -8,10 +8,10 @@
 
 ## Установка
 
-1. Скачайте актуальный архив патча из раздела [Releases](https://github.com).
+1. Скачайте актуальный архив патча из раздела [Releases](https://github.com/bylka882-png/MysRu/releases).
 2. Откройте каталог игровых пакетов `Mystria\Content\Paks\` в папке установленной игры и создайте внутри папку `~mods`.
 3. Скопируйте файл `Mystria-WindowsNoEditor_Ru_P.pak` в папку `~mods`.
-4. Скопируйте оригинальный файл `Mystria-WindowsNoEditor.sig` из `Paks\` в `~mods` и переименуйте его в `Mystria-WindowsNoEditor_Ru_P.sig` (либо возьмите готовый `.sig` из архива релиза).
+4. Скопируйте оригинальный файл `Mystria-WindowsNoEditor.sig` из `Paks\` в `~mods` и переименуйте его в `Mystria-WindowsNoEditor_Ru_P.sig`.
 5. Запустите игру и выберите русский язык в настройках — локализация добавляется отдельным пунктом меню без замены других языков.
 
 Тем же способом в `~mods` устанавливается опциональный мод на замену шрифта: `Mystria-WindowsNoEditor_FontSwap_P.pak` + `Mystria-WindowsNoEditor_FontSwap_P.sig`.
@@ -64,4 +64,4 @@ MysRu/
 
 ## Обратная связь
 
-Если найдёте опечатку или текст, выходящий за границы интерфейса, создайте [Issue](https://github.com) и приложите скриншот.
+Если найдёте опечатку или текст, выходящий за границы интерфейса, создайте [Issue](https://github.com/bylka882-png/MysRu/issues) и приложите скриншот.
