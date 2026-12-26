@@ -202,9 +202,14 @@ def cmd_font() -> None:
         print("[ОШИБКА] Regular шрифт обязателен.")
         return
 
+    reg_path = Path(reg_raw)
     bold_raw = input("Опционально - Bold шрифт: ").strip().strip('"').strip("'")
     med_raw = input("Опционально - Medium шрифт: ").strip().strip('"').strip("'")
     heavy_raw = input("Опционально - Heavy/ExtraBold шрифт: ").strip().strip('"').strip("'")
+
+    from core.font import _extract_font_slug
+    auto_name = _extract_font_slug(reg_path)
+    name_raw = input(f"Имя шрифта в названии пака (Enter = {auto_name}): ").strip()
 
     out_raw = input(f"Папка вывода (Enter = {TOOLS_DIR}): ").strip().strip('"').strip("'")
     out_dir = Path(out_raw) if out_raw else TOOLS_DIR
@@ -213,10 +218,11 @@ def cmd_font() -> None:
         repak=repak,
         game_dir=game_dir,
         out_dir=out_dir,
-        regular=Path(reg_raw),
+        regular=reg_path,
         bold=Path(bold_raw) if bold_raw else None,
         medium=Path(med_raw) if med_raw else None,
         heavy=Path(heavy_raw) if heavy_raw else None,
+        font_name=name_raw or None,
     )
 
     if ask_yes_no("Скопировать шрифтовой .pak и .sig в папку ~mods игры?", default=True):

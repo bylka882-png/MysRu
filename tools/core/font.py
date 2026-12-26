@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import re
 import shutil
 import subprocess
 import tempfile
@@ -28,6 +29,19 @@ FACES = {
 SFNT_MAGICS = {b"\x00\x01\x00\x00": "TTF", b"true": "TTF", b"OTTO": "OTF"}
 
 
+def _extract_font_slug(font_path: Path, custom_name: str | None = None) -> str:
+    raw = custom_name.strip() if custom_name else font_path.stem
+    if not custom_name:
+        raw = re.sub(
+            r"[-_\s]*(regular|normal|book|text|roman|medium|bold|light|heavy|extrabold|semibold)$",
+            "",
+            raw,
+            flags=re.IGNORECASE,
+        )
+    cleaned = re.sub(r"[^A-Za-z0-9А-Яа-яЁё]+", "", raw)
+    return cleaned or "Custom"
+
+
 def validate_font(path: Path) -> bytes:
     if not path.is_file():
         raise FileNotFoundError(f"Шрифт не найден: {path}")
@@ -48,6 +62,7 @@ def build_font_pak(
     bold: Path | None = None,
     medium: Path | None = None,
     heavy: Path | None = None,
+    font_name: str | None = None,
 ) -> tuple[Path, Path]:
     paks = game_dir / "Mystria" / "Content" / "Paks"
     game_pak = paks / PAK_NAME
@@ -64,8 +79,9 @@ def build_font_pak(
     fonts["medium"] = fonts["medium"] or fonts["regular"]
     fonts["heavy"] = fonts["heavy"] or fonts["bold"]
 
+    slug = _extract_font_slug(regular, font_name)
     out_dir.mkdir(parents=True, exist_ok=True)
-    pak_path = out_dir / "Mystria-WindowsNoEditor_FontSwap_P.pak"
+    pak_path = out_dir / f"Mystria-WindowsNoEditor_{slug}_FontSwap_P.pak"
     sig_path = pak_path.with_suffix(".sig")
 
     with tempfile.TemporaryDirectory() as tmp:
