@@ -28,24 +28,49 @@ def apply_json_patch(patch_path: Path | None = None, target_path: Path = DEFAULT
     if not isinstance(fixes, dict):
         raise ValueError("JSON с правками должен быть словарём формата {\"ключ\": \"новый текст\"}")
 
-    changed = 0
+    to_change = []
+    unchanged = 0
     missing = []
+
     for k, v in fixes.items():
         key = str(k)
         if key not in data:
             missing.append(key)
             continue
         if data[key] != v:
-            data[key] = v
-            changed += 1
+            to_change.append((key, data[key], v))
+        else:
+            unchanged += 1
+
+    if missing:
+        print(f"\n[ВНИМАНИЕ] Не найдены ключи в {target_path.name}: {', '.join(missing)}")
+
+    if not to_change:
+        print(f"Новых изменений нет (совпадает с текущим файлом: {unchanged} из {len(fixes)}).")
+        return 0
+
+    print("\n" + "=" * 60)
+    print(f"Предпросмотр изменений ({len(to_change)} шт.):")
+    print("=" * 60)
+    for key, old_val, new_val in to_change:
+        print(f"#{key}:")
+        print(f"  Было:  {old_val}")
+        print(f"  Стало: {new_val}")
+        print("-" * 60)
+
+    ans = input(f"Применить эти {len(to_change)} изменений к {target_path.name}? [Y/n]: ").strip().lower()
+    if ans and ans not in ("y", "yes", "д", "да"):
+        print("Применение правок отменено.")
+        return 0
+
+    for key, _, new_val in to_change:
+        data[key] = new_val
 
     with target_path.open("w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
-    print(f"Готово! Применено правок из {patch_path.name}: {changed} из {len(fixes)}.")
-    if missing:
-        print(f"[ВНИМАНИЕ] Не найдены ключи в ru_texts.json: {', '.join(missing)}")
-    return changed
+    print(f"Готово! Применено правок из {patch_path.name}: {len(to_change)} из {len(fixes)}.")
+    return len(to_change)
 
 
 if __name__ == "__main__":

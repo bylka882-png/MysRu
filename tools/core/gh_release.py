@@ -20,17 +20,35 @@ def _short(text: str, limit: int = 85) -> str:
     return clean[: limit - 1].rstrip() + "…"
 
 
-def _get_last_tag(root_dir: Path) -> str | None:
+def _parse_ver_tuple(tag: str) -> tuple[int, ...]:
+    nums = re.findall(r"\d+", tag)
+    return tuple(map(int, nums)) if nums else (0,)
+
+
+def _get_last_tag(root_dir: Path, exclude_version: str | None = None) -> str | None:
+    subprocess.run(
+        ["git", "-C", str(root_dir), "fetch", "--tags", "--quiet"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
     res = subprocess.run(
-        ["git", "-C", str(root_dir), "tag", "--sort=-creatordate"],
+        ["git", "-C", str(root_dir), "tag"],
         capture_output=True,
         text=True,
         encoding="utf-8",
     )
     if res.returncode != 0:
         return None
-    tags = [t.strip() for t in res.stdout.splitlines() if t.strip()]
-    return tags[0] if tags else None
+    excl = exclude_version.lstrip("vV") if exclude_version else None
+    tags = [
+        t.strip()
+        for t in res.stdout.splitlines()
+        if t.strip() and t.strip().lstrip("vV") != excl
+    ]
+    if not tags:
+        return None
+    return max(tags, key=_parse_ver_tuple)
 
 
 def _get_json_at_ref(root_dir: Path, ref: str, rel_path: str) -> dict[str, str]:
@@ -48,9 +66,63 @@ def _get_json_at_ref(root_dir: Path, ref: str, rel_path: str) -> dict[str, str]:
         return {}
 
 
+def _get_prev_release_json(root_dir: Path, current_version: str) -> tuple[str | None, dict[str, str]]:
+    ru_dir = root_dir / "texts" / "ru"
+    if not ru_dir.is_dir():
+        return None, {}
+
+    cur_clean = current_version.lstrip("vV")
+    candidates = []
+    for d in ru_dir.iterdir():
+        if d.is_dir():
+            m = re.match(r"^v?(\d+)\.(\d+)\.(\d+)$", d.name)
+            if m and d.name.lstrip("vV") != cur_clean:
+                json_file = d / "ru_texts.json"
+                if json_file.is_file():
+                    candidates.append((tuple(map(int, m.groups())), d.name, json_file))
+
+    if not candidates:
+        return None, {}
+
+    _, prev_name, prev_file = sorted(candidates)[-1]
+    try:
+        return prev_name, json.loads(prev_file.read_text(encoding="utf-8"))
+    except Exception:
+        return None, {}
+
+
 def _locres_to_dict(locres_path: Path) -> dict[str, str]:
     _, _, _, _, _, strings = parse(locres_path)
     return {str(i): s for i, (s, _, _) in enumerate(strings)}
+
+
+def get_version_changes(
+    root_dir: Path,
+    version: str,
+    current_json_path: Path,
+    locres_path: Path | None = None,
+) -> tuple[str | None, list[tuple[str, str, str]]]:
+    if locres_path and locres_path.is_file():
+        current_data = _locres_to_dict(locres_path)
+    elif current_json_path.is_file():
+        current_data = json.loads(current_json_path.read_text(encoding="utf-8"))
+    else:
+        current_data = {}
+
+    base_ref = _get_last_tag(root_dir, exclude_version=version)
+    old_data = _get_json_at_ref(root_dir, base_ref, "texts/ru_texts.json") if base_ref else {}
+
+    if not old_data:
+        base_ref, old_data = _get_prev_release_json(root_dir, version)
+
+    changes = []
+    if current_data and old_data:
+        for k, new_val in current_data.items():
+            old_val = old_data.get(k)
+            if old_val is not None and old_val != new_val:
+                changes.append((k, old_val, new_val))
+
+    return base_ref, changes
 
 
 def build_release_notes(
@@ -60,22 +132,12 @@ def build_release_notes(
     current_json_path: Path,
     locres_path: Path | None = None,
 ) -> str:
-    changes = []
-    last_tag = _get_last_tag(root_dir)
-
-    if locres_path and locres_path.is_file():
-        current_data = _locres_to_dict(locres_path)
-    elif current_json_path.is_file():
-        current_data = json.loads(current_json_path.read_text(encoding="utf-8"))
-    else:
-        current_data = {}
-
-    old_data = _get_json_at_ref(root_dir, last_tag, "texts/ru_texts.json") if last_tag else {}
-    if current_data and old_data:
-        for k, new_val in current_data.items():
-            old_val = old_data.get(k)
-            if old_val is not None and old_val != new_val:
-                changes.append((k, old_val, new_val))
+    last_tag, changes = get_version_changes(
+        root_dir=root_dir,
+        version=version,
+        current_json_path=current_json_path,
+        locres_path=locres_path,
+    )
 
     lines = [
         f"# Mysteria \\~Occult Shadows\\~ — Русификатор {version}",

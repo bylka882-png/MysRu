@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import json
 import re
 import shutil
 import subprocess
@@ -15,7 +16,7 @@ CONFIG_FILE = TOOLS_DIR / "config.json"
 sys.path.insert(0, str(TOOLS_DIR))
 from chg import apply_json_patch
 from core.font import build_font_pak
-from core.gh_release import publish_github_release
+from core.gh_release import get_version_changes, publish_github_release
 from core.hsi import generate_history_html
 from core.locres import json_to_locres, locres_to_json
 from core.pak import (
@@ -117,6 +118,50 @@ def git_commit_and_push_ru_texts() -> tuple[bool, str]:
     return False, msg
 
 
+def save_release_artifacts(
+    out_dir: Path,
+    version: str,
+    source_json: Path | None,
+    locres_path: Path,
+) -> Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    release_json = out_dir / "ru_texts.json"
+
+    if source_json and source_json.is_file():
+        if source_json.resolve() != release_json.resolve():
+            shutil.copy2(source_json, release_json)
+    else:
+        locres_to_json(locres_path, release_json)
+
+    base_ref, changes = get_version_changes(
+        root_dir=ROOT_DIR,
+        version=version,
+        current_json_path=release_json,
+        locres_path=locres_path,
+    )
+
+    chg_file = out_dir / "chg.txt"
+    lines = [f"Версия: v{version}"]
+    if base_ref:
+        lines.append(f"Сравнение с версией: {base_ref}")
+    lines.append(f"Всего изменений: {len(changes)}")
+    lines.append("=" * 60)
+    lines.append("")
+
+    if changes:
+        for k, old_v, new_v in changes:
+            lines.append(f"#{k}:")
+            lines.append(f"  Было:  {old_v}")
+            lines.append(f"  Стало: {new_v}")
+            lines.append("-" * 60)
+    else:
+        lines.append("Текстовых изменений относительно прошлой версии не обнаружено.")
+
+    chg_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Сохранены файлы версии: {release_json.name} и {chg_file.name} (изменений: {len(changes)})")
+    return release_json
+
+
 def cmd_release() -> None:
     repak = ensure_repak(TOOLS_DIR)
     game_dir = get_game_dir(CONFIG_FILE)
@@ -135,6 +180,8 @@ def cmd_release() -> None:
     ).strip().strip('"').strip("'")
 
     used_custom_file = False
+    source_json_for_release: Path | None = MAIN_JSON
+
     if custom_raw:
         custom_path = Path(custom_raw).resolve()
         if not custom_path.is_file():
@@ -147,10 +194,12 @@ def cmd_release() -> None:
             base_locres = ensure_base_locres(TOOLS_DIR, repak, game_dir)
             print(f"\n[1/2] Конвертация {custom_path.name} -> {locres_out}...")
             json_to_locres(base_locres, custom_path, locres_out)
+            source_json_for_release = custom_path
         elif custom_path.suffix.lower() == ".locres":
             if custom_path != locres_out.resolve():
                 shutil.copy2(custom_path, locres_out)
             print(f"\n[1/2] Использован готовый {custom_path.name} -> {out_dir}")
+            source_json_for_release = None
         else:
             raise ValueError(f"Неподдерживаемый формат файла: {custom_path.suffix} (нужен .locres или .json)")
 
@@ -163,9 +212,17 @@ def cmd_release() -> None:
 
         print(f"\n[1/2] Сборка Game.locres -> {out_dir}...")
         locres_out = json_to_locres(base_locres, MAIN_JSON, out_dir / "Game.locres")
+        source_json_for_release = MAIN_JSON
 
     print(f"\n[2/2] Упаковка .pak и .sig -> {out_dir}...")
     pak_out, sig_out = pack_translation(repak, game_dir, locres_out, out_dir)
+
+    release_json = save_release_artifacts(
+        out_dir=out_dir,
+        version=ver_clean,
+        source_json=source_json_for_release,
+        locres_path=locres_out,
+    )
 
     print("\n" + "=" * 60)
     print(f"  Релиз {ver_clean} готов: {out_dir}")
@@ -183,7 +240,7 @@ def cmd_release() -> None:
                 config_path=CONFIG_FILE,
                 version=ver_clean,
                 commit_msg=msg,
-                current_json_path=MAIN_JSON,
+                current_json_path=release_json,
                 pak_path=pak_out,
                 locres_path=locres_out,
             )
@@ -195,7 +252,7 @@ def cmd_release() -> None:
                 config_path=CONFIG_FILE,
                 version=ver_clean,
                 commit_msg=commit_msg,
-                current_json_path=MAIN_JSON,
+                current_json_path=release_json,
                 pak_path=pak_out,
                 locres_path=locres_out,
             )
@@ -256,12 +313,15 @@ def cmd_locres_to_json() -> None:
 def cmd_json_to_locres() -> None:
     repak = ensure_repak(TOOLS_DIR)
     game_dir = get_game_dir(CONFIG_FILE)
-    base_locres = ensure_base_locres(TOOLS_DIR, repak, game_dir)
+    default_tpl = ensure_base_locres(TOOLS_DIR, repak, game_dir)
+
+    tpl_raw = input(f"Исходный .locres шаблон (Enter = {default_tpl.name}): ").strip().strip('"').strip("'")
+    base_locres = Path(tpl_raw) if tpl_raw else default_tpl
 
     src_raw = input(f"Путь к JSON (Enter = {MAIN_JSON}): ").strip().strip('"').strip("'")
     src = Path(src_raw) if src_raw else MAIN_JSON
 
-    default_dst = TOOLS_DIR / "Game_out.locres"
+    default_dst = TOOLS_DIR / f"{base_locres.stem}_out.locres"
     dst_raw = input(f"Куда сохранить .locres (Enter = {default_dst}): ").strip().strip('"').strip("'")
     dst = Path(dst_raw) if dst_raw else default_dst
 

@@ -4,6 +4,8 @@ import json
 import struct
 from pathlib import Path
 
+LOCRES_MAGIC = bytes.fromhex("0E147475674A03FC4A15909DC3377F1B")
+
 
 def read_fstr(b: bytes, pos: int):
     n = struct.unpack_from("<i", b, pos)[0]
@@ -11,8 +13,12 @@ def read_fstr(b: bytes, pos: int):
     if n > 0:
         raw = b[pos : pos + n]
         pos += n
-        s = raw.decode("utf-8")
-        enc = "utf8"
+        try:
+            s = raw.decode("utf-8")
+            enc = "utf8"
+        except UnicodeDecodeError:
+            s = raw.decode("cp1252", errors="replace")
+            enc = "cp1252"
     elif n < 0:
         raw = b[pos : pos - n * 2]
         pos += -n * 2
@@ -35,40 +41,91 @@ def enc_fstr(s: str) -> bytes:
 def parse(path: Path):
     b = Path(path).read_bytes()
     n_bytes = len(b)
-    magic = b[:16]
-    ver = b[16]
-    st_off = struct.unpack_from("<q", b, 17)[0]
-    pos = 25
-    total_entries, ns_count = struct.unpack_from("<ii", b, pos)
-    pos += 8
+
+    has_magic = b[:16] == LOCRES_MAGIC
+    if has_magic:
+        magic = b[:16]
+        ver = b[16]
+        pos = 17
+    else:
+        magic = b""
+        ver = 0
+        pos = 0
+
+    if has_magic and ver >= 1:
+        st_off = struct.unpack_from("<q", b, pos)[0]
+        pos += 8
+
+        if ver >= 2:
+            total_entries, ns_count = struct.unpack_from("<ii", b, pos)
+            pos += 8
+        else:
+            ns_count = struct.unpack_from("<i", b, pos)[0]
+            pos += 4
+            total_entries = 0
+
+        ns_list = []
+        for _ in range(ns_count):
+            h = struct.unpack_from("<I", b, pos)[0] if ver >= 2 else 0
+            if ver >= 2:
+                pos += 4
+            name, pos, _ = read_fstr(b, pos)
+            cnt = struct.unpack_from("<i", b, pos)[0]
+            pos += 4
+            if ver < 2:
+                total_entries += cnt
+
+            entries = []
+            for _ in range(cnt):
+                eh = struct.unpack_from("<I", b, pos)[0] if ver >= 2 else 0
+                if ver >= 2:
+                    pos += 4
+                key, pos, _ = read_fstr(b, pos)
+                srch, si = struct.unpack_from("<II", b, pos)
+                pos += 8
+                entries.append((eh, key, srch, si))
+            ns_list.append((h, name, entries))
+
+        assert pos == st_off, f"Offset mismatch: {pos} != {st_off}"
+
+        count = struct.unpack_from("<i", b, st_off)[0]
+        pos = st_off + 4
+        strings = []
+        for _ in range(count):
+            s, pos, enc = read_fstr(b, pos)
+            # В ver >= 2 после строки идёт 4-байтовый refCount; в ver == 1 (Compact) его нет
+            if ver >= 2:
+                ref = struct.unpack_from("<i", b, pos)[0]
+                pos += 4
+            else:
+                ref = 1
+            strings.append((s, ref, enc))
+        assert pos == n_bytes, f"EOF mismatch: {pos} != {n_bytes}"
+        return magic, ver, st_off, total_entries, ns_list, strings
+
+    # Формат версии 0 (Legacy)
+    ns_count = struct.unpack_from("<i", b, pos)[0]
+    pos += 4
+    total_entries = 0
     ns_list = []
+    strings = []
+
     for _ in range(ns_count):
-        h = struct.unpack_from("<I", b, pos)[0]
-        pos += 4
         name, pos, _ = read_fstr(b, pos)
         cnt = struct.unpack_from("<i", b, pos)[0]
         pos += 4
+        total_entries += cnt
         entries = []
         for _ in range(cnt):
-            eh = struct.unpack_from("<I", b, pos)[0]
-            pos += 4
             key, pos, _ = read_fstr(b, pos)
-            srch, si = struct.unpack_from("<II", b, pos)
-            pos += 8
-            entries.append((eh, key, srch, si))
-        ns_list.append((h, name, entries))
-    assert pos == st_off, f"Offset mismatch: {pos} != {st_off}"
+            val, pos, enc = read_fstr(b, pos)
+            si = len(strings)
+            strings.append((val, 1, enc))
+            entries.append((0, key, 0, si))
+        ns_list.append((0, name, entries))
 
-    count = struct.unpack_from("<i", b, st_off)[0]
-    pos = st_off + 4
-    strings = []
-    for _ in range(count):
-        s, pos, enc = read_fstr(b, pos)
-        ref = struct.unpack_from("<i", b, pos)[0]
-        pos += 4
-        strings.append((s, ref, enc))
-    assert pos == n_bytes, f"EOF mismatch: {pos} != {n_bytes}"
-    return magic, ver, st_off, total_entries, ns_list, strings
+    assert pos == n_bytes, f"Legacy EOF mismatch: {pos} != {n_bytes}"
+    return magic, ver, -1, total_entries, ns_list, strings
 
 
 def locres_to_json(src_locres: Path, dst_json: Path) -> int:
@@ -89,17 +146,31 @@ def json_to_locres(template_locres: Path, src_json: Path, dst_locres: Path) -> P
     texts = {int(k): v for k, v in raw_dict.items()}
 
     b = template_locres.read_bytes()
-    _, _, st_off, total_entries, ns_list, strings = parse(template_locres)
+    magic, ver, st_off, total_entries, ns_list, strings = parse(template_locres)
 
     expected_count = len(strings)
     if set(texts.keys()) != set(range(expected_count)):
         raise ValueError(f"Ошибка ключей JSON: ожидаются индексы 0..{expected_count - 1}, получено {len(texts)}")
 
-    out = bytearray(b[:st_off])
-    out += struct.pack("<i", expected_count)
-    for i, (orig_s, ref, _) in enumerate(strings):
-        out += enc_fstr(texts.get(i, orig_s))
-        out += struct.pack("<i", ref)
+    if magic and ver >= 1:
+        out = bytearray(b[:st_off])
+        out += struct.pack("<i", expected_count)
+        for i, (orig_s, ref, _) in enumerate(strings):
+            out += enc_fstr(texts.get(i, orig_s))
+            if ver >= 2:
+                out += struct.pack("<i", ref)
+    else:
+        out = bytearray()
+        if magic:
+            out += magic
+            out += struct.pack("<B", ver)
+        out += struct.pack("<i", len(ns_list))
+        for _, name, entries in ns_list:
+            out += enc_fstr(name)
+            out += struct.pack("<i", len(entries))
+            for _, key, _, si in entries:
+                out += enc_fstr(key)
+                out += enc_fstr(texts.get(si, strings[si][0]))
 
     dst_locres.parent.mkdir(parents=True, exist_ok=True)
     dst_locres.write_bytes(out)
@@ -111,5 +182,5 @@ def json_to_locres(template_locres: Path, src_json: Path, dst_locres: Path) -> P
         assert s == texts[i], f"Несовпадение на индексе {i}"
 
     sha = hashlib.sha256(out).hexdigest()[:12]
-    print(f"Собран {dst_locres.name}: {len(out)} байт, {expected_count} строк (sha256: {sha}...)")
+    print(f"Собран {dst_locres.name} (ver {ver}): {len(out)} байт, {expected_count} строк (sha256: {sha}...)")
     return dst_locres
