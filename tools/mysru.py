@@ -37,8 +37,17 @@ def get_next_version() -> str:
                 versions.append(tuple(map(int, m.groups())))
     if not versions:
         return "1.0.0"
+
     major, minor, patch = sorted(versions)[-1]
-    return f"{major}.{minor}.{patch + 1}"
+    patch += 1
+    if patch >= 10:
+        patch = 0
+        minor += 1
+    if minor >= 10:
+        minor = 0
+        major += 1
+
+    return f"{major}.{minor}.{patch}"
 
 
 def ask_yes_no(prompt: str, default: bool = True) -> bool:
