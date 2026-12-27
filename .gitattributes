@@ -1,4 +1,5 @@
 * text=auto eol=lf
 *.bat text eol=crlf
+*.bat linguist-vendored
 docs/** linguist-documentation
 docs/index.html filter=dt
