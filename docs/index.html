@@ -130,8 +130,8 @@ button.pill:hover,a.pill:hover{border-color:rgba(179,157,255,.85);filter:brightn
 .cover .in{z-index:3}
 .hero{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-top:calc(.6*var(--u))}
 .kicker{font:700 calc(1.02*var(--fu))/1 var(--fm);letter-spacing:.24em;text-transform:uppercase;color:var(--violet2);margin-bottom:calc(.85*var(--u))}
-.hero-word{font:400 calc(9.4*var(--fu))/.86 var(--fl),var(--fd),serif;letter-spacing:.012em;color:#fff;margin-left:calc(-.24*var(--u));
-  text-shadow:0 calc(.35*var(--u)) calc(1.4*var(--u)) rgba(0,0,0,.6),0 0 calc(2.4*var(--u)) rgba(139,92,246,.35)}
+.hero-logo{display:block;width:min(100%,calc(47*var(--u)));height:auto;margin-left:calc(-1.2*var(--u));
+  filter:drop-shadow(0 calc(.5*var(--u)) calc(1.4*var(--u)) rgba(0,0,0,.65)) drop-shadow(0 0 calc(1.6*var(--u)) rgba(139,92,246,.35))}
 .hero-sub{font:800 calc(3.05*var(--fu))/1.08 var(--fm);margin-top:calc(.5*var(--u));color:#fff;text-shadow:0 calc(.2*var(--u)) calc(.8*var(--u)) rgba(0,0,0,.5)}
 .hero-hi{margin-top:calc(.95*var(--u));font:800 calc(2.1*var(--fu))/1.15 var(--fm);letter-spacing:.005em;
   background:linear-gradient(95deg,var(--violet2) 0%,#7dd3fc 55%,#5eead4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -654,7 +654,8 @@ body[data-mode="tabs"] .slide:has(> .canvas[data-ar="portrait"]){overflow-y:auto
 .canvas[data-ar="portrait"] .cover-line{left:calc(50*var(--u));width:calc(.5*var(--u));box-shadow:0 0 calc(3*var(--pu)) rgba(139,92,246,.7),0 0 calc(1*var(--pu)) rgba(56,189,248,.7)}
 .canvas[data-ar="portrait"] .hero{flex:1;justify-content:flex-start;padding-top:calc(5*var(--pu))}
 .canvas[data-ar="portrait"] .kicker{font-size:calc(2.1*var(--pu));letter-spacing:.2em;margin-bottom:calc(1.5*var(--pu))}
-.canvas[data-ar="portrait"] .hero-word{font-size:calc(10.2*var(--pu));margin-left:calc(-.3*var(--pu));text-shadow:0 calc(.6*var(--pu)) calc(2.4*var(--pu)) rgba(0,0,0,.7),0 0 calc(4*var(--pu)) rgba(139,92,246,.45)}
+.canvas[data-ar="portrait"] .hero-logo{width:min(100%,calc(93*var(--u)));margin-left:0;
+  filter:drop-shadow(0 calc(.8*var(--pu)) calc(2.4*var(--pu)) rgba(0,0,0,.7)) drop-shadow(0 0 calc(3*var(--pu)) rgba(139,92,246,.4))}
 .canvas[data-ar="portrait"] .hero-sub{font-size:calc(4.6*var(--pu));margin-top:calc(1.4*var(--pu));text-shadow:0 calc(.4*var(--pu)) calc(1.6*var(--pu)) rgba(0,0,0,.65)}
 .canvas[data-ar="portrait"] .hero-hi{font-size:calc(3.6*var(--pu));margin-top:calc(2.4*var(--pu));filter:drop-shadow(0 calc(.3*var(--pu)) calc(1*var(--pu)) rgba(0,0,0,.6))}
 .canvas[data-ar="portrait"] .hero-meta{font-size:calc(2*var(--pu));margin-top:calc(2.2*var(--pu));gap:calc(1*var(--pu)) calc(1.7*var(--pu));letter-spacing:.1em}
@@ -822,8 +823,7 @@ body[data-mode="tabs"] .slide:has(> .canvas[data-ar="portrait"]){overflow-y:auto
 .canvas[data-ar="flat"].cover .cover-art{right:calc(1*var(--u));top:calc(1*var(--u));bottom:calc(10*var(--u));width:min(calc(62*var(--u)),38%);align-items:center}
 .canvas[data-ar="flat"].cover .cover-line{left:62%}
 .canvas[data-ar="flat"].cover .hero{padding-top:0;justify-content:center}
-.canvas[data-ar="flat"].cover .kicker{font-size:calc(1.02*var(--fu));margin-bottom:calc(.6*var(--u))}
-.canvas[data-ar="flat"].cover .hero-word{font-size:calc(8.4*var(--fu));line-height:.9}
+.canvas[data-ar="flat"].cover .hero-logo{width:min(calc(34*var(--u)),58%)}
 .canvas[data-ar="flat"].cover .hero-sub{font-size:calc(2.9*var(--fu));margin-top:calc(.45*var(--u))}
 .canvas[data-ar="flat"].cover .hero-hi{font-size:calc(2*var(--fu));margin-top:calc(.7*var(--u))}
 .canvas[data-ar="flat"].cover .hero-meta{font-size:calc(.9*var(--fu));margin-top:calc(.9*var(--u));gap:calc(.5*var(--u)) calc(1*var(--u))}
@@ -1148,8 +1148,7 @@ body[data-mode="tabs"] .slide:has(> .canvas[data-ar="portrait"]){overflow-y:auto
           <div class="pill wip"><span data-rel="tag">v1.1.1</span><span class="new" data-new hidden>NEW</span></div>
         </div>
         <div class="hero">
-          <div class="kicker au" style="--d:.12s">Mysteria ~Occult Shadows~</div>
-          <h1 class="hero-word au" style="--d:.18s">MYSTERIA</h1>
+          <h1 class="hero-logo-h au" style="--d:.18s"><img class="hero-logo" src="assets/img/logo.webp" alt="MYSTERIA ~Occult Shadows~" width="1234" height="593"></h1>
           <div class="hero-sub au" style="--d:.28s">Русская локализация</div>
           <div class="hero-hi au" style="--d:.36s"><span data-stat="ru.keys">2 231</span> строка переведена</div>
           <div class="hero-meta au" style="--d:.44s"><span>Unreal Engine 4</span><i>•</i><span>недеструктивный мод (~mods)</span><i>•</i><span>пак <span data-rel="sizekb">439 КБ</span></span></div>

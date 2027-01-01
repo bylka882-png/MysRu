@@ -206,9 +206,9 @@ def cmd_release() -> None:
         used_custom_file = True
     else:
         base_locres = ensure_base_locres(TOOLS_DIR, repak, game_dir)
-        patch_in = input("JSON-файл с правками для chg.py (Enter = пропустить): ").strip().strip('"').strip("'")
+        patch_in = input("JSON-файл с правками или JSON-строка для chg.py (Enter = пропустить): ").strip()
         if patch_in:
-            apply_json_patch(Path(patch_in).resolve(), MAIN_JSON)
+            apply_json_patch(patch_in, MAIN_JSON)
 
         print(f"\n[1/2] Сборка Game.locres -> {out_dir}...")
         locres_out = json_to_locres(base_locres, MAIN_JSON, out_dir / "Game.locres")
